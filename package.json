@@ -1,0 +1,17 @@
+{
+  "name": "ganga-aarti",
+  "private": true,
+  "version": "2.0.0",
+  "scripts": {
+    "build": "esbuild src/varanasi.jsx --minify --bundle --legal-comments=linked --outfile=docs/film.js && tailwindcss -i src/varanasi.css -o docs/film.css --minify",
+    "preview": "npx --yes serve@14.2.8 -l tcp://127.0.0.1:4204 docs"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwindcss": "^4.3.5"
+  }
+}
