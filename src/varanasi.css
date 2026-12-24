@@ -134,3 +134,28 @@ body:has(dialog[open]){overflow:hidden}
  .study article{padding:10px 12px 16px}.pair figcaption{font-size:10px;left:5px;bottom:5px}.results table,.results th{font-size:11px}
  footer{font-size:11px}
 }
+.name{display:flex;align-items:baseline;justify-content:space-between;max-width:335px;margin-top:clamp(16px,1.3vw,23px)}
+.name strong{font:500 24px var(--serif);letter-spacing:-.02em}
+.name span{font-size:12px;color:var(--dim)}
+.cuts{margin:8px 0 5px}.cuts button{min-height:40px}.cuts span{margin:0;font-size:13px}
+.history-link{padding:0}.history-link:before{display:none}
+.journal{display:grid;grid-template-columns:1fr 1.17fr;gap:clamp(32px,8vw,138px);padding-top:38px;border-top:1px solid var(--edge);margin-top:clamp(34px,5vh,61px);scroll-margin-top:21px}
+.journal h2{font:500 37px/1.2 var(--serif);letter-spacing:-.023em;margin-bottom:15px}
+.journal a,.journal summary{font-size:14px;color:var(--gold);cursor:pointer;min-height:36px}
+.journal a{display:inline-flex;align-items:center;gap:8px}
+.journal a:hover,.journal summary:hover{color:white}
+.journal p{max-width:68ch;color:#c5bfc3;font-size:14px;line-height:1.7;margin:6px 0 12px}
+.journal .entry{margin-top:18px}.entry a{font:500 24px var(--serif);gap:12px}
+.entry span{font:500 12px var(--mono);margin-right:4px}
+.journal table{width:100%;font:500 13px/2.1 var(--mono);text-align:right}
+.journal th{font:600 13px Manrope,sans-serif}
+.journal th:first-child{text-align:left}.journal tr{border-bottom:1px solid #ffffff12}
+.journal thead tr{height:36px}.journal .best{color:var(--gold)}
+.journal details{margin:16px 0}
+.journal summary{min-height:28px}
+select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:var(--paper);padding:7px 10px;border:1px solid #4a4250;border-radius:4px;cursor:pointer}
+.choosers{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:9px}
+.choosers select{width:100%;min-width:0}.pair{margin-top:9px}
+@media(max-width:860px){.name{grid-column:1/-1;margin-top:10px;max-width:460px}.cuts{margin:0}.journal{grid-template-columns:1fr;gap:26px}.journal p{font-size:13px}.journal h2{font-size:31px}.name strong{font-size:21px}.journal table,.journal th{font-size:12px}}
+@media(max-width:690px){nav .history-link{display:none}.choosers select{font-size:12px;padding-inline:2px}.choosers{gap:7px}.journal table,.journal th{font-size:11px}.journal{padding-top:25px}}
+@media(max-width:380px){.journal table,.journal th,.results table,.results th{font-size:10px}}

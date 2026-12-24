@@ -1,3 +1,4 @@
+import {cuts,valid} from './cuts'
 import React,{useEffect,useRef,useState} from 'react'
 import {CaretLeft,CaretRight,X,ArrowUpRight,DownloadSimple,LinkSimple,Check} from '@phosphor-icons/react'
 
@@ -14,10 +15,13 @@ function Still({version,i}){
  useEffect(seek,[i])
  return <figure>
    <video ref={el} muted playsInline preload="auto" src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
-   <figcaption>V{version} · {version===1?'Blue hour':'Firelight'}</figcaption>
+   <figcaption>V{version} · {cuts[version-1].title}</figcaption>
  </figure>
 }
-export default function Study({start,close}){
+export default function Study({start,close,version}){
+ const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>1?version-1:2))
+ const [right,setRight]=useState(version)
+ const opts=cuts.map(c=><option key={c.id} value={c.id}>V{c.id} · {c.title}</option>)
  const ref=useRef(),timer=useRef()
  const [frame,move]=useState(start),[data,setData]=useState(null),[copied,copy]=useState(false)
  const seek=n=>{move(bounded(n));copy(false)}
@@ -37,7 +41,7 @@ export default function Study({start,close}){
  const link=row&&(row.source_link+(row.source_link.includes('youtube.com')?'&t='+Math.floor(row.source_seconds)+'s':'#t='+row.source_seconds))
  async function share(){
     const url=new URL(location.href)
-    url.search='?compare=1&frame='+(frame+1)
+    url.search='?compare=1&v='+right+'&from='+left+'&frame='+(frame+1)
     try{
       await navigator.clipboard.writeText(url.href)
       copy(true);clearTimeout(timer.current);timer.current=setTimeout(()=>copy(false),1900)
@@ -52,7 +56,11 @@ export default function Study({start,close}){
         <h2 id="comparison">Frame comparison</h2>
         <button aria-label="Close comparison" className="p-2" onClick={()=>close(frame)}><X size={24}/></button>
      </div>
-     <div className="pair"><Still version={1} i={frame}/><Still version={2} i={frame}/></div>
+     <div className="choosers">
+        <select aria-label="Left version" value={left} onChange={e=>{const n=+e.target.value;if(n===right)setRight(left);setLeft(n);copy(false)}}>{opts}</select>
+        <select aria-label="Right version" value={right} onChange={e=>{const n=+e.target.value;if(n===left)setLeft(right);setRight(n);copy(false)}}>{opts}</select>
+     </div>
+     <div className="pair"><Still key={'left'+left} version={left} i={frame}/><Still key={'right'+right} version={right} i={frame}/></div>
      <div className="shuttle">
        <button aria-label="Previous frame" disabled={!frame} onClick={()=>seek(frame-1)}><CaretLeft size={20}/></button>
        <output>{String(frame+1).padStart(3,'0')} / 900</output>
@@ -66,12 +74,12 @@ export default function Study({start,close}){
         <div className="tiny">Reference recording</div>
         <a href={link} target="_blank" rel="noreferrer">{titles[row.source]} <ArrowUpRight size={16}/></a>
         <div className="sourceTime">{stamp(+row.source_seconds)} · Frame {row.source_native_frame}</div>
-        <p>Both animations use the same clock. The recording shows a similar view at a different event. Each frame is matched by shot and elapsed time.</p>
+        <p>Both cuts use the same clock. The recording shows a similar view, matched by shot and elapsed time. {row.veo_clip&&('Veo frame '+row.veo_frame+' is a synthetic '+(row.veo_clip==='row'?'group':'portrait')+' reference.')}</p>
         <a href="frames.csv" download><DownloadSimple size={16}/> All 900 frames · CSV</a>
        </section>
        <table>
-         <thead><tr><th>Measure</th><th>V1</th><th>V2</th><th>Recording</th></tr></thead>
-         <tbody>{measures.map(([k,name,u])=><tr key={k}><th>{name}</th>{['v1','v2','real'].map(v=><td key={v}>{Number(row[v+'_'+k]).toFixed(1)}{u}</td>)}</tr>)}</tbody>
+         <thead><tr><th>Measure</th><th>V{left}</th><th>V{right}</th><th>Real</th>{row.veo_clip&&<th>Veo</th>}</tr></thead>
+         <tbody>{measures.map(([k,name,u])=><tr key={k}><th>{name}</th>{['v'+left,'v'+right,'real',...(row.veo_clip?['veo']:[])].map(v=><td key={v}>{Number(row[v+'_'+k]).toFixed(1)}{u}</td>)}</tr>)}</tbody>
        </table>
      </div>:<p>{data===false?'The measurement table could not load. You can still step through both films.':'Loading measurements…'}</p>}
    </article>

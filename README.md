@@ -2,7 +2,7 @@
 
 [Watch the film](https://nipunbatra.github.io/ganga-aarti/) · [Compare frame 494](https://nipunbatra.github.io/ganga-aarti/?compare=1&frame=494) · [Change log](CHANGELOG.md)
 
-An independent animation study of evening worship on the Ganga. Both 30-second cuts share a 900-frame timeline at 30 fps. Select a version during playback to keep the playhead in place. Use the arrow keys to step one frame, or hold Shift to step a second. The comparison viewer shows each cut alongside measurements of a related recording.
+An independent animation study of evening worship on the Ganga. All 30-second cuts share a 900-frame timeline at 30 fps. Select a version during playback to keep the playhead in place. Use the arrow keys to step one frame, or hold Shift to step a second. The comparison viewer shows each cut alongside measurements of a related recording.
 
 ## Local preview
 
@@ -27,4 +27,10 @@ Open http://127.0.0.1:4204/ in a browser. The production build is committed in d
 
 Each frame is area-resized to 256 × 144 in OpenCV. For all videos we omit the outer three rows above and below, and the same overlay rectangle x = 65…189, y = 110…127. Brightness is mean 8-bit grayscale. Shadows and highlights are percentages at or below 36 and at or above 215 respectively. Range is the 95th minus 5th percentile, warmth is mean red minus blue, and contrast is the population standard deviation. Edge strength is the mean sum of absolute Sobel derivatives divided by eight. Motion is mean absolute grayscale change since the preceding frame, reset at each cut.
 
-The recordings inform the visual study only. All shots use original Blender scenes built with Python and finished with a Metal renderer. V2 adapts the [MediaPipe canonical face mesh](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj), distributed under the Apache License 2.0. Sound generated the water, bells and crowd effects. Font licenses are in docs/fonts.
+The recordings inform the visual study only. V1 through V3 use original Blender scenes built with Python and finished with a Metal renderer. V2 adapts the [MediaPipe canonical face mesh](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj), distributed under the Apache License 2.0. From V3, the characters adapt [Infinite, a 3D head scan by Lee Perry-Smith](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith) from Three.js, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The artist’s geometry was reshaped, with hair, expression, clothing and shading added for these fictional figures. Sound generated the water, bells and crowd effects. Font licenses are in docs/fonts.
+
+## Frame scores
+
+Run `python3 tools/score.py` to regenerate the four tables in `docs/scores.json`. Each value is a mean absolute error over the indicated frames. Lower values indicate closer statistics on that one axis. The two portrait tables deliberately fix the interval at frames 406–517. We show all eight measures because a good brightness match can coexist with poor anatomy. The separately labeled visual review is a judgment of the renders, independent of the statistics.
+
+Two silent generated Veo 3.1 Fast reference clips provide a second target. They are excluded from the films and this repository. The synthetic comparisons use 362 frames. We pair frames 277–405 with the group clip starting at 3.39 seconds, frames 406–517 with the profile starting at 2.74 seconds, and frames 518–638 with the group clip starting at 0.14 seconds. Each index is the nearest frame at 24 fps. Motion resets at shot boundaries. These are approximate matches to shot type and gesture, with no pixel alignment or attempt to measure identity.

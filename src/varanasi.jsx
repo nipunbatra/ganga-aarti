@@ -1,3 +1,5 @@
+import {cuts,latest,valid} from './cuts'
+import History from './History'
 import Study from './Study'
 import React,{useRef,useState,useEffect} from 'react'
 import {createRoot} from 'react-dom/client'
@@ -15,7 +17,7 @@ const pad=x=>String(x).padStart(2,'0')
 const at=i=>Math.max(0,Math.min(899,Math.round(i)))
 const start=at((Number(new URL(location.href).searchParams.get('frame'))||1)-1)
 const query=new URL(location.href).searchParams
-const initial=query.get('v')==='1'?1:2
+const initial=valid(query.get('v'),latest)
 const comparing=query.get('compare')==='1'
 const coverFrame=493
 const url='https://github.com/nipunbatra/ganga-aarti'
@@ -29,7 +31,7 @@ function Notes({close}){
     <p>At Dashashwamedh Ghat in Varanasi, priests offer light to the Ganga each evening. The ceremony brings together incense, flowers, bells and the sweeping movement of tiered brass lamps.</p>
     <p>This short imagines a view from the water. It condenses the ceremony into seven shots. The architecture and choreography are artistic interpretations.</p>
     <h3>Making the film</h3>
-    <p>Python builds the ghats and animates the figures in Blender. A Metal renderer follows each flame with a trail of smoke. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh as a starting point for the priests.</p>
+    <p>Python builds the ghats and animates the figures in Blender. A Metal renderer follows each flame with a trail of smoke. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh. From V3, the figures use reshaped geometry from Infinite, a 3D head scan by Lee Perry-Smith, with modeled eyes, hair and facial details.</p>
     <p>The water, bells and crowd are generated sound effects from Sound. The 4K master is presented here at 1080p with optional sound captions.</p>
     <h3>From blue hour to firelight</h3>
     <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. Watch the small delay between one priest’s wrist and the next.</p>
@@ -39,6 +41,8 @@ function Notes({close}){
     <a href="https://commons.wikimedia.org/wiki/File:Ganga_aarti_at_Varanasi.webm" target="_blank" rel="noreferrer">Kasyap · From the river <ArrowUpRight/></a>
     <a href="https://commons.wikimedia.org/wiki/File:Ganga_aarti.webm" target="_blank" rel="noreferrer">Davide Mauro · On the ghat <ArrowUpRight/></a>
     <a href="frames.csv" download><DownloadSimple/> Download frame measurements</a>
+    <a href="https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith" target="_blank" rel="noreferrer">Infinite · Lee Perry-Smith, via Three.js <ArrowUpRight/></a>
+    <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noreferrer">Head scan license · CC BY 3.0 <ArrowUpRight/></a>
     <h3>Further reading</h3>
     <a href="https://kashi.gov.in/listing-details/dashashwamedh-ghat" target="_blank" rel="noreferrer">Kashi · Dashashwamedh Ghat <ArrowUpRight/></a>
     <a href="https://www.gangasevanidhi.in/about/religious_spiritual_programs" target="_blank" rel="noreferrer">Ganga Seva Nidhi · Evening worship <ArrowUpRight/></a>
@@ -49,7 +53,7 @@ function Film(){
  const v=useRef(),timer=useRef(),pending=useRef(start),resume=useRef(false)
  const [version,setVersion]=useState(initial)
  const [study,setStudy]=useState(comparing?(query.has('frame')?start:coverFrame):null)
- const src='v'+version+'.mp4', shots=version===2?updated:original
+ const src='v'+version+'.mp4', shots=version>=2?updated:original
  const [frame,setFrame]=useState(start),[opened,setOpened]=useState(query.has("frame")&&!comparing)
  const [notes,setNotes]=useState(false),[copied,setCopied]=useState(false)
  const [end,setEnd]=useState(false),[bad,setBad]=useState(false),[wait,setWait]=useState(false)
@@ -75,14 +79,14 @@ function Film(){
  }
  function writeAddress(ver,i,mode=false){
    const u=new URL(location.href)
-   u.search=mode?'?compare=1':'?v='+ver
+   u.search=mode?'?compare=1&v='+ver:'?v='+ver
    if(i!==null)u.searchParams.set('frame',i+1)
    history.replaceState(null,'',u)
  }
  function swap(n){
    if(version===n)return
    const el=v.current
-   const here=opened?at(Math.floor(el.currentTime*rate+.00001)):0
+   const here=opened?(pending.current??at(Math.floor(el.currentTime*rate+.00001))):0
    const playing=!el.paused||resume.current
    el.pause();pending.current=here;resume.current=playing
    setFrame(here);setVersion(n);setWait(opened);setBad(false);setEnd(false);setCopied(false)
@@ -125,6 +129,7 @@ function Film(){
    <header className="flex items-center justify-between">
     <a href="./" className="identity flex items-center"><img width="36" height="36" alt="" src="flame.svg"/>India in Motion</a>
     <nav className="flex items-center">
+     <a className="history-link" href="#changes">Scores &amp; changes</a>
      <button onClick={handleNotes}><BookOpenText size={18}/> Film notes</button>
      <a href={src} download={'Ganga-Aarti-v'+version+'.mp4'} aria-label="Download the 1080p film"><DownloadSimple size={19}/><span>Download</span></a>
     </nav>
@@ -143,7 +148,7 @@ function Film(){
        <track kind="captions" src="sound.vtt" srcLang="en" label="English"/>
        </video>
        {!opened&&<button onClick={play} className="cover absolute inset-0" aria-label={end?'Replay film':'Play film'}>
-         <img src={version===2?'v2-cover.jpg':'cover.jpg'} className="absolute inset-0 h-full w-full object-cover" alt="A priest holds out a tiered brass lamp on the bank of the Ganga"/>
+         <img src={version>=2?'v'+version+'-cover.jpg':'cover.jpg'} className="absolute inset-0 h-full w-full object-cover" alt="A priest holds out a tiered brass lamp on the bank of the Ganga"/>
          <span className="call flex items-center absolute">
            <i className="grid place-items-center">{end?<ArrowCounterClockwise weight="bold" size={21}/>:<Play weight="fill" size={21}/>}</i>
            {end?'Replay film':'Play film'} <span className="time">00:30</span>
@@ -154,8 +159,9 @@ function Film(){
      </div>
      <div className="details">
       <p>A diya drifts on the Ganga. As bells ring across Dashashwamedh Ghat, seven priests lift their lamps.</p>
-      <div className="cuts" role="group" aria-label="Film version">
-       {[1,2].map(n=><button key={n} aria-pressed={version===n} onClick={()=>swap(n)}><span>V{n}</span> {n===1?'Blue hour':'Firelight'}</button>)}
+      <div className="name"><strong>{cuts[version-1].title}</strong><span>{cuts[version-1].method}</span></div>
+      <div className="cuts"  role="group" aria-label="Film version">
+       {cuts.map(c=><button aria-label={'V'+c.id+' · '+c.title} key={c.id} aria-pressed={version===c.id} onClick={()=>swap(c.id)}><span>V{c.id}</span></button>)}
       </div>
       <button onClick={compare} className="compare flex items-center"><Columns size={19}/>Compare frames</button>
       <button onClick={share} className="share flex items-center" aria-live="polite">{copied?<Check size={18}/>:<LinkSimple size={18}/>}{copied?'Link copied':'Copy frame link'}</button>
@@ -171,16 +177,17 @@ function Film(){
          jump(i,true)
          if(v.current.getBoundingClientRect().top<0)v.current.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})
        }}>
-       <div className="thumb relative overflow-hidden"><img src={(version===2?'v2-':'shot-')+(n+1)+'.jpg'} alt=""/><span className="absolute time">00:{(i/rate).toFixed(1).padStart(4,'0')}</span></div>
+       <div className="thumb relative overflow-hidden"><img src={(version>=2?'v'+version+'-':'shot-')+(n+1)+'.jpg'} alt=""/><span className="absolute time">00:{(i/rate).toFixed(1).padStart(4,'0')}</span></div>
        <span className="chapter">{label}</span>
      </button>)}
     </div>
    </section>
+   <History/>
    <footer className="flex items-center justify-between">
      <span>Animated short · 30 seconds · 30 fps</span>
      <a href={url} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={16}/></a>
    </footer>
-   {study!==null&&<Study start={study} close={closeCompare}/>}
+   {study!==null&&<Study version={version} start={study} close={closeCompare}/>}
    {notes&&<Notes close={()=>setNotes(false)}/>}
  </main>
 }
