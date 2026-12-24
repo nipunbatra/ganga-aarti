@@ -33,7 +33,7 @@ function Still({version,i,marks,playing,focus}){
  </figure>
 }
 export default function Study({start,close,version}){
- const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>=8?(start>=276&&start<638?7:6):version===7&&start>=276&&start<638?5:version>1?version-1:2))
+ const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>=11&&start>=276&&start<638?10:version>=8?(start>=276&&start<638?7:6):version===7&&start>=276&&start<638?5:version>1?version-1:2))
  const [detail,lens]=useState(()=>new URL(location.href).searchParams.get('detail'))
  const [marks,show]=useState(()=>new URL(location.href).searchParams.has('marks'))
  const [right,setRight]=useState(version)

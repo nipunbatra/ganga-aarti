@@ -12,7 +12,7 @@ def check(root):
     with (root / 'details.csv').open(newline='') as file:
         rows = list(DictReader(file))
     summary = json.loads((root / 'details.json').read_text())
-    assert len(rows) == 474 and len({x['film_frame'] for x in rows}) == 362
+    assert len(rows) == sum(b - a + 1 for a,b,*_ in WINDOWS.values()) and len({x['film_frame'] for x in rows}) == 362
     assert len({x['hikewith_frame'] for x in rows}) == 362
     assert summary.keys() == WINDOWS.keys()
     for region, item in summary.items():

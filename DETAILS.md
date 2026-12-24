@@ -7,9 +7,10 @@ The [Hikewith traveller recording](https://www.youtube.com/watch?v=bobXwrCV0Y0&t
 | Leading performer in the line | 277–405 | 1707–1835 | 255 / 236 / 320 / 250 |
 | Face during the hold | 406–517 | 1836–1947 | 570 / 401 / 124 / 112 |
 | Both hands and the grip | 406–517 | 1836–1947 | 566 / 304 / 160 / 96 |
+| Lamp, rim and smoke | 406–517 | 1836–1947 | 578 / 65 / 216 / 236 |
 | Seated spectators on the left | 518–638 | 2089–2209 | 48 / 447 / 294 / 153 |
 
-These four fixed windows give 474 comparisons across 362 distinct frames. The overhead shot contributes two separate observations per frame. Each window includes nearby background. The first is deliberately wide because the performer stands farther left in the animation. No face detection or tracking is involved.
+These five fixed windows give 586 comparisons across 362 distinct frames. The overhead shot contributes three separate observations per frame. Each window includes nearby background. The first is deliberately wide because the performer stands farther left in the animation. No face detection or tracking is involved.
 
 ## Reading the numbers
 
@@ -29,7 +30,7 @@ A smaller gap indicates a closer match for that particular measurement. A differ
 Use Python 3 with NumPy and OpenCV. From the gallery repository root, use `tools/measure.py`. Supply a local copy of the reference video with the original frame numbering. Pass the versions to compare as positional arguments.
 
 ```sh
-python3 tools/measure.py 7 8 9 10 --reference /path/to/recording.mp4 --docs docs --out docs
+python3 tools/measure.py 7 8 9 10 11 --reference /path/to/recording.mp4 --docs docs --out docs
 python3 tools/check_details.py docs
 ```
 

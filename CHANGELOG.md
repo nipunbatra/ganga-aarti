@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V11 · Held breath](https://nipunbatra.github.io/ganga-aarti/?v=11&frame=494)
+
+The [portrait](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=11&from=10&detail=face&frame=494) has closer hair, lowered lids and a mouth that moves with the jaw. The [gripping fingers](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=11&from=10&detail=hands&frame=462) shift separately under load. A dark watch follows the wrist, and the sash moves with the chest. Two hollow turned feet and a single curved strap replace the blunt counterweights and triple arch. Cycles rendered the 112 overhead frames again. The other shots come from V10.
+
+Across 112 paired frames, mean facial brightness error fell from 5.07 to 4.37 gray levels. The average error in the height of the grip above the eyes fell from 0.7 to 0.3 percentage points at five marked moments. Around the hands, brighter brass and the watch pushed the brightness error up from 0.75 to 4.84 and the contrast error up from 5.29 to 7.66. Finger intersections can still show in magnified views.
+
+The new [lamp view](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=11&from=10&detail=lamp&frame=494) adds a fifth comparison area for V7 onward. Its brightness gap fell from 7.40 to 5.93 levels, while the frame-change gap stayed at 0.97. The repeating flame shapes still need work.
+
 ## [V10 · Light on the face](https://nipunbatra.github.io/ganga-aarti/?v=10&frame=494)
 
 For the [overhead portrait](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=10&from=7&detail=face&frame=494), the light reflected from the lamp now reaches the brow and cheek. The jaw relaxes with the breath. Moving the elbows outward and turning the lamp exposes [both grips](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=10&from=7&detail=hands&frame=462). Blender Cycles rendered 112 new frames at 1920 × 1080. V9 supplies the other six shots, including [the spectators](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=10&from=7&detail=crowd&frame=549).

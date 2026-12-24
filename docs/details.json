@@ -40,6 +40,12 @@
         "contrast": 27.737,
         "edge": 5.147,
         "change": 2.453
+      },
+      "v11": {
+        "brightness": 134.195,
+        "contrast": 27.737,
+        "edge": 5.147,
+        "change": 2.452
       }
     },
     "gap": {
@@ -65,6 +71,12 @@
         "brightness": 24.236,
         "contrast": 7.932,
         "edge": 1.235,
+        "change": 3.99
+      },
+      "v11": {
+        "brightness": 24.237,
+        "contrast": 7.932,
+        "edge": 1.234,
         "change": 3.99
       }
     }
@@ -110,6 +122,12 @@
         "contrast": 34.474,
         "edge": 8.125,
         "change": 3.199
+      },
+      "v11": {
+        "brightness": 83.565,
+        "contrast": 33.567,
+        "edge": 7.554,
+        "change": 2.827
       }
     },
     "gap": {
@@ -136,6 +154,12 @@
         "contrast": 5.849,
         "edge": 3.133,
         "change": 1.786
+      },
+      "v11": {
+        "brightness": 4.373,
+        "contrast": 6.756,
+        "edge": 3.703,
+        "change": 1.483
       }
     }
   },
@@ -180,6 +204,12 @@
         "contrast": 25.956,
         "edge": 6.911,
         "change": 2.028
+      },
+      "v11": {
+        "brightness": 80.648,
+        "contrast": 28.325,
+        "edge": 8.015,
+        "change": 2.304
       }
     },
     "gap": {
@@ -206,6 +236,94 @@
         "contrast": 5.289,
         "edge": 0.904,
         "change": 1.022
+      },
+      "v11": {
+        "brightness": 4.843,
+        "contrast": 7.658,
+        "edge": 2.007,
+        "change": 1.257
+      }
+    }
+  },
+  "lamp": {
+    "frames": [
+      406,
+      517
+    ],
+    "box": [
+      578,
+      65,
+      794,
+      301
+    ],
+    "mean": {
+      "hikewith": {
+        "brightness": 97.757,
+        "contrast": 29.874,
+        "edge": 4.166,
+        "change": 1.753
+      },
+      "v7": {
+        "brightness": 125.046,
+        "contrast": 49.837,
+        "edge": 8.117,
+        "change": 4.088
+      },
+      "v8": {
+        "brightness": 88.095,
+        "contrast": 36.02,
+        "edge": 5.853,
+        "change": 2.138
+      },
+      "v9": {
+        "brightness": 88.095,
+        "contrast": 36.022,
+        "edge": 5.853,
+        "change": 2.138
+      },
+      "v10": {
+        "brightness": 90.354,
+        "contrast": 34.688,
+        "edge": 4.79,
+        "change": 1.695
+      },
+      "v11": {
+        "brightness": 91.827,
+        "contrast": 34.055,
+        "edge": 4.771,
+        "change": 1.696
+      }
+    },
+    "gap": {
+      "v7": {
+        "brightness": 27.289,
+        "contrast": 19.963,
+        "edge": 3.951,
+        "change": 2.504
+      },
+      "v8": {
+        "brightness": 9.662,
+        "contrast": 6.146,
+        "edge": 1.686,
+        "change": 0.943
+      },
+      "v9": {
+        "brightness": 9.662,
+        "contrast": 6.148,
+        "edge": 1.686,
+        "change": 0.943
+      },
+      "v10": {
+        "brightness": 7.404,
+        "contrast": 4.814,
+        "edge": 0.624,
+        "change": 0.971
+      },
+      "v11": {
+        "brightness": 5.93,
+        "contrast": 4.181,
+        "edge": 0.605,
+        "change": 0.97
       }
     }
   },
@@ -250,6 +368,12 @@
         "contrast": 47.041,
         "edge": 13.515,
         "change": 7.173
+      },
+      "v11": {
+        "brightness": 103.059,
+        "contrast": 47.039,
+        "edge": 13.514,
+        "change": 7.176
       }
     },
     "gap": {
@@ -276,6 +400,12 @@
         "contrast": 1.91,
         "edge": 4.738,
         "change": 3.682
+      },
+      "v11": {
+        "brightness": 19.556,
+        "contrast": 1.908,
+        "edge": 4.739,
+        "change": 3.685
       }
     }
   }

@@ -20,7 +20,7 @@ const start=at((Number(new URL(location.href).searchParams.get('frame'))||1)-1)
 const query=new URL(location.href).searchParams
 const initial=valid(query.get('v'),latest)
 const comparing=query.get('compare')==='1'
-const coverFrame=initial===9?548:493
+const coverFrame=[9,12].includes(initial)?548:493
 const url='https://github.com/nipunbatra/ganga-aarti'
 function Notes({close}){
  const d=useRef()
@@ -96,7 +96,7 @@ function Film(){
  }
  function compare(){
    const el=v.current
-   const f=opened?at(Math.floor(el.currentTime*rate+.00001)):version===9?548:493
+   const f=opened?at(Math.floor(el.currentTime*rate+.00001)):[9,12].includes(version)?548:493
    el.pause();setStudy(f);writeAddress(version,f,true)
  }
  function closeCompare(i){
@@ -106,7 +106,7 @@ function Film(){
  function handleNotes(){v.current.pause();setNotes(true)}
  async function share(){
    const link=new URL(location.href)
-   link.search='?v='+version;link.searchParams.set('frame',opened?frame+1:version===9?549:494)
+   link.search='?v='+version;link.searchParams.set('frame',opened?frame+1:[9,12].includes(version)?549:494)
    try{
      await navigator.clipboard.writeText(link.href)
      setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),1900)
