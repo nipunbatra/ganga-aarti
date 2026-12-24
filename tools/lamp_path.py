@@ -29,14 +29,18 @@ def series(path,first):
 if __name__=='__main__':
     cv2.setNumThreads(2)
     if len(sys.argv)!=5:raise SystemExit('Usage: lamp_path.py RECORDING.mp4 v10.mp4 v12.mp4 OUTPUT.csv')
+    # Use each film's version in the columns when checking later encodes.
+    versions=[Path(name).stem.lower() for name in sys.argv[2:4]]
+    if not all(v.startswith('v') and v[1:].isdigit() for v in versions):
+        versions=['v10','v12']
     ref,old,new=(series(Path(fn),n) for fn,n in zip(sys.argv[1:4],[1707,277,277]))
     gaps=[np.linalg.norm((r-ref)[:,:2],axis=1) for r in (old,new)]
     valid=np.isfinite(np.array(gaps)).all(0)
-    for label,pos,gap in zip(('V10','V12'),(old,new),gaps):
+    for label,pos,gap in zip((v.upper() for v in versions),(old,new),gaps):
         print(label,'mean error in pixels',gap[valid].mean().round(2),'paired',valid.sum(),'omitted',np.where(~valid)[0]+277)
     with open(sys.argv[4],'w',newline='') as stream:
         out=csv.writer(stream,lineterminator='\n')
-        out.writerow(['frame','reference_frame']+[source+'_'+k for source in ('recording','v10','v12') for k in ('x','y','pixels')]+['v10_error','v12_error'])
+        out.writerow(['frame','reference_frame']+[source+'_'+k for source in ('recording',*versions) for k in ('x','y','pixels')]+[v+'_error' for v in versions])
         for j,v in enumerate(zip(ref,old,new)):
             marks=[round(float(x),2) if np.isfinite(x) else '' for x in [*np.concatenate(v),gaps[0][j],gaps[1][j]]]
             out.writerow([j+277,j+1707,*marks])

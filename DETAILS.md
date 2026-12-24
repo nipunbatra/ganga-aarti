@@ -30,7 +30,7 @@ A smaller gap indicates a closer match for that particular measurement. A differ
 Use Python 3 with NumPy and OpenCV. From the gallery repository root, use `tools/measure.py`. Supply a local copy of the reference video with the original frame numbering. Pass the versions to compare as positional arguments.
 
 ```sh
-python3 tools/measure.py 7 8 9 10 11 12 13 --reference /path/to/recording.mp4 --docs docs --out docs
+python3 tools/measure.py 7 8 9 10 11 12 13 14 --reference /path/to/recording.mp4 --docs docs --out docs
 python3 tools/check_details.py docs
 ```
 
@@ -49,3 +49,9 @@ From the repository root, reproduce the [129 rows](docs/lamp-path.csv) with the 
 ```sh
 python3 tools/lamp_path.py /path/to/recording.mp4 docs/v10.mp4 docs/v12.mp4 docs/lamp-path.csv
 ```
+
+## Checking one frame
+
+From V14 onward, the comparison viewer reads the fixed windows in `details.csv` for pairs of films from V7 onward. Choose the Hikewith recording and select a detail. **Show measured area** draws the same rectangle over both films. The **Real** column uses the corresponding region of the recording. The numbers in the viewer are the measured values for that frame. The **People and lamps** table on the main page shows average absolute differences across a shot.
+
+Frame change shows a dash on the first frame of each shot because there is no previous image within that shot. Choose Full frame for the complete image measurements or switch to the other recording. The link to YouTube opens at the previous whole second. Frame numbers and timestamps under the link identify the precise sample.

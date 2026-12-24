@@ -12,6 +12,7 @@ export const cuts = [
  {id:11,title:'Held breath',method:'Blender Cycles',change:'As the fingers settle, a watch turns with the wrist. New eyelids, lips and hair change the expression. A single curved handle and two hollow brass feet catch the firelight. The diagonal sash tightens with each breath.',grades:[2,2,2,2]},
  {id:12,title:'A river of faces',method:'Blender Cycles',change:'People shift on the steps and a hand holds up a phone. The priests start lower and lift at different times. A separate wick burns on each darkened tier. The close-up carries over from V11.',grades:[2,2,2,2]},
  {id:13,title:'Fire and brass',method:'Blender Cycles',change:'In the overhead view the lower rim glows beneath six dark tiers. The flame at the crown bends with the moving lamp. The index finger lifts off the rail as the hand takes the weight. Light shifts across the eyelids and cheek.',grades:[2,2,2,2]},
+ {id:14,title:'Wind in the smoke',method:'Blender Cycles',change:'As the lamp tilts, light catches the smoke behind its crown. Uneven patches of flame travel along the lower rim. The brass below reflects light from the steps. The people and the wide views carry over from V13.',grades:[2,2,2,2]},
 ]
 export const latest=cuts.length
 export const valid=(q,fallback)=>cuts.some(c=>c.id===Number(q))?Number(q):fallback

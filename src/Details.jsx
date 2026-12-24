@@ -20,7 +20,7 @@ export function useDetailScores(){
  return details
 }
 export function People(){
- const [region,set]=useState([9,12].includes(latest)?'crowd':latest===13?'lamp':'face')
+ const [region,set]=useState([9,12].includes(latest)?'crowd':latest>=13?'lamp':'face')
  const data=useDetailScores()?.[region]
  const versions=Object.keys(data?.gap||{})
  return <section className="people">

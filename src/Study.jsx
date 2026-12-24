@@ -1,5 +1,5 @@
 import {cuts,valid,previewFrame} from './cuts'
-import {areas,available} from './Details'
+import {areas,available,useDetailScores} from './Details'
 import poses from './poses.json'
 import React,{useEffect,useRef,useState} from 'react'
 import {CaretLeft,CaretRight,X,ArrowUpRight,DownloadSimple,LinkSimple,Check,Play,Pause} from '@phosphor-icons/react'
@@ -11,7 +11,30 @@ const measures=[
 ]
 const stamp=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')
 const bounded=n=>Math.max(0,Math.min(899,n))
-function Still({version,i,marks,playing,focus}){
+const localMeasures=[['brightness','Brightness'],['contrast','Contrast'],['edge','Edge strength'],['change','Frame change']]
+function useRegionFrames(){
+ const [index,setIndex]=useState(null)
+ useEffect(()=>{
+   const ctrl=new AbortController()
+   fetch('details.csv?v='+cuts.length,{signal:ctrl.signal}).then(r=>{
+      if(!r.ok)throw Error()
+      return r.text()
+   }).then(t=>{
+      const [keys,...rows]=t.trim().split(/\r?\n/).map(r=>r.split(','))
+      const byArea={}
+      for(const row of rows){
+        const [frame,,area]=row
+        if(!areas[area])continue
+        byArea[area]??={}
+        byArea[area][frame]=Object.fromEntries(keys.map((k,i)=>[k,row[i]]))
+      }
+      setIndex(byArea)
+   }).catch(e=>{if(e.name!=='AbortError')setIndex(false)})
+   return ()=>ctrl.abort()
+ },[])
+ return index
+}
+function Still({version,i,marks,playing,focus,box}){
  const [, ,x,y,z]=areas[focus]||[]
  const transform=focus?'translate('+(50-100*x*z)+'%, '+(50-100*y*z)+'%) scale('+z+')':'none'
  const p=poses.points['v'+version]?.[i+1]
@@ -24,6 +47,9 @@ function Still({version,i,marks,playing,focus}){
    <div className="lens" style={{transform}}>
    <video ref={el} muted playsInline preload="metadata" onSeeked={e=>exact(Math.floor(e.target.currentTime*30))} src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
    {poster&&!playing&&ready!==i&&<img className="frameStub" src={poster} alt=""/>}
+   {box&&<svg viewBox="0 0 1280 720" className="points" aria-label="Measured area">
+     <rect x={box[0]} y={box[1]} width={box[2]-box[0]} height={box[3]-box[1]} fill="none" stroke="#fff1bd" strokeWidth={2.6/z} strokeDasharray="6 3"/>
+   </svg>}
    {marks&&p&&<svg viewBox="0 0 512 288" className="points" aria-label="Marked points for the eye and lamp grip">
      <line x1={p[0]} x2={p[2]} y1={p[1]} y2={p[3]} stroke="white" strokeDasharray="4 3" strokeWidth="1.4"/>
      {[0,2].map(t=><circle key={t} cx={p[t]} cy={p[t+1]} r="4" fill={t===0?'#96edff':'#ffbd5b'} stroke="#1e1511" strokeWidth="1.4"/>)}
@@ -89,6 +115,12 @@ export default function Study({start,close,version}){
  },[])
  const row=data?.[frame]
  const standing=!!row?.hikewith_frame&&match==='hikewith'
+ const regions=useRegionFrames()
+ const bounds=useDetailScores()
+ const [outline,setOutline]=useState(false)
+ const sample=standing&&focus&&left>=7&&right>=7&&regions?.[focus]?.[frame+1]
+ const local=sample&&sample.hikewith_frame===row.hikewith_frame&&sample['v'+left+'_brightness']&&sample['v'+right+'_brightness']?sample:null
+ const box=local&&outline&&bounds?.[focus]?.box
  const link=standing?'https://www.youtube.com/watch?v=bobXwrCV0Y0&t='+Math.floor(row.hikewith_seconds)+'s':row&&(row.source_link+(row.source_link.includes('youtube.com')?'&t='+Math.floor(row.source_seconds)+'s':'#t='+row.source_seconds))
  async function share(){
     run(false)
@@ -120,7 +152,7 @@ export default function Study({start,close,version}){
          lens(k);copy(false);show(false)
        }}>{label}</button>)}
      </div>}
-     <div className="pair" ref={pair}><Still key={'left'+left} version={left} i={frame} marks={marks} focus={focus} playing={playing}/><Still key={'right'+right} version={right} i={frame} marks={marks} focus={focus} playing={playing}/></div>
+     <div className="pair" ref={pair}><Still key={'left'+left} version={left} i={frame} marks={marks} focus={focus} playing={playing} box={box}/><Still key={'right'+right} version={right} i={frame} marks={marks} focus={focus} playing={playing} box={box}/></div>
      <div className="shuttle">
        <button className="playBoth" onClick={toggle} aria-label={playing?'Pause both films':'Play both at half speed'}>{playing?<Pause size={15} weight="fill"/>:<Play size={15} weight="fill"/>}<small>½×</small></button>
        <button aria-label="Previous frame" disabled={!frame} onClick={()=>seek(frame-1)}><CaretLeft size={20}/></button>
@@ -143,13 +175,24 @@ export default function Study({start,close,version}){
         </select>}
         <a href={link} target="_blank" rel="noreferrer">{standing?'Hikewith traveller · Varanasi':titles[row.source]} <ArrowUpRight size={16}/></a>
         <div className="sourceTime">{stamp(standing?+row.hikewith_seconds:+row.source_seconds)} · Frame {standing?row.hikewith_frame:row.source_native_frame}</div>
+        {local?<><div className="areaNote">
+          <p>These values cover the same rectangle in all three images. Choose Full frame to compare the entire shot.</p>
+          {bounds?.[focus]?.box&&<button aria-pressed={outline} onClick={()=>setOutline(!outline)}>{outline?'Hide measured area':'Show measured area'}</button>}
+        </div>
+        <a href="details.csv" download><DownloadSimple size={16}/> All five areas · CSV</a></>:<>
         <p>{focus?'This is a magnified view. Measurements below cover the whole frame. ':''}Both cuts use the same clock. The Real column follows the linked recording by shot and elapsed time. The camera angles and poses vary. {row.veo_clip&&('Veo frame '+row.veo_frame+' is a synthetic '+(row.veo_clip==='row'?'group':'portrait')+' reference.')}</p>
-        <a href="frames.csv" download><DownloadSimple size={16}/> All 900 frames · CSV</a>
+        <a href="frames.csv" download><DownloadSimple size={16}/> All 900 frames · CSV</a></>}
        </section>
-       <table>
+       {local?<table className="areaScores">
+         <thead><tr><th>{areas[focus][0]} · {frame+1}</th><th>V{left}</th><th>V{right}</th><th>Real</th></tr></thead>
+         <tbody>{localMeasures.map(([k,name])=><tr key={k}><th>{name}</th>{['v'+left,'v'+right,'hikewith'].map(v=>{
+            const value=local[v+'_'+k]
+            return <td key={v}>{value===''?'—':Number(value).toFixed(2)}</td>
+         })}</tr>)}</tbody>
+       </table>:<table>
          <thead><tr><th>Measure</th><th>V{left}</th><th>V{right}</th><th>Real</th>{row.veo_clip&&<th>Veo</th>}</tr></thead>
          <tbody>{measures.map(([k,name,u])=><tr key={k}><th>{name}</th>{['v'+left,'v'+right,standing?'hikewith':'real',...(row.veo_clip?['veo']:[])].map(v=><td key={v}>{Number(row[v+'_'+k]).toFixed(1)}{u}</td>)}</tr>)}</tbody>
-       </table>
+       </table>}
      </div>:<p>{data===false?'The measurement table could not load. You can still step through both films.':'Loading measurements…'}</p>}
    </article>
  </dialog>

@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V14 · Wind in the smoke](https://nipunbatra.github.io/ganga-aarti/?v=14&frame=494)
+
+[Compare the lamp with V13](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=14&from=13&detail=lamp&frame=494). Smoke now rolls behind the crown flame. The lower wicks vary in height and color, the dark dishes have uneven rims, and warm reflections move across the feet of the lamp. Cycles rendered frames 406–517 again. The other shots retain the V13 edit.
+
+Across the 112 paired close-ups, the lamp brightness gap fell from 12.06 gray levels to 1.44 and the frame change gap fell from 1.02 to 0.91. The new smoke and brighter brass pushed the contrast gap from 1.06 to 3.60 and the edge strength gap from 0.12 to 1.00. The hand brightness gap fell from 1.09 to 0.53. The facial brightness gap held at 0.54. These values describe the light in fixed rectangles. The recorded arms still open wider, the grip shifts more and the far rows have more individual movement.
+
+[Watch V10 above V14](https://nipunbatra.github.io/ganga-aarti/v10-v14.mp4) or compare the [face](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=14&from=10&detail=face&frame=494), [grip](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=14&from=10&detail=hands&frame=462) and [audience](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=14&from=10&detail=crowd&frame=549). The viewer now shows regional values for each frame and can outline the measured area. Repeating the [wide shot check](docs/lamp-path-v14.csv) on the V14 web video gave 18.80 pixels of mean position error versus 137.95 in V10, with 120 visible observations at 1280 × 720.
+
 ## [V13 · Fire and brass](https://nipunbatra.github.io/ganga-aarti/?v=13&frame=494)
 
 In the [overhead view](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=13&from=10&detail=lamp&frame=494), separate wicks burn around the base of the lamp. Smoke drifts clear of its crown. The darker upper tiers and recessed feet leave the firelight to pick out the brass edges. The [index fingers](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=13&from=10&detail=hands&frame=462) shift as the wrists tip. Smaller reflections on the watch and palms and a warmer light across the brow change the expression in the [portrait](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=13&from=10&detail=face&frame=494).

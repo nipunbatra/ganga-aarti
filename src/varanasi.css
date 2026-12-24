@@ -225,3 +225,8 @@ select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:
 .trace output{color:var(--gold)}
 .trace>svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
 .trace input{width:100%;height:24px;accent-color:var(--gold);cursor:pointer}
+
+.results .areaNote p{margin-bottom:0}
+.areaNote button{display:block;color:var(--gold);min-height:34px;font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.results .areaScores{font-variant-numeric:tabular-nums}
+.results .areaScores td{padding-block:6px}
