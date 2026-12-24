@@ -177,12 +177,12 @@ select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:
 
 .shuttle .playBoth{display:flex;align-items:center;gap:5px;color:var(--paper);width:51px;justify-content:center}
 .playBoth small{font:500 12px var(--mono)}
-.extras{display:flex;align-items:center;gap:18px;color:#d8c8b8;font-size:12px;margin-top:2px;flex-wrap:wrap}
+.extras{display:flex;align-items:center;gap:0 18px;color:#d8c8b8;font-size:12px;margin-top:2px;flex-wrap:wrap}
 .extras a{display:inline-flex;align-items:center;min-height:31px;gap:4px}
 .extras a:hover{color:var(--gold)}
 #scores{scroll-margin-top:18px}
-@media(min-width:691px){.extras a:last-child{display:none}}
-@media(max-width:860px){.extras{grid-column:1/-1;justify-content:space-between;margin-top:-4px}.extras a{min-height:34px}}
+@media(min-width:691px){.extras a[href="#scores"]{display:none}}
+@media(max-width:860px){.extras{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 5px;margin-top:-4px}.extras a:nth-child(even){justify-self:end}.extras a{min-height:34px}}
 @media(max-width:400px){.shuttle button{width:32px}.shuttle{gap:1px}.journal table td{padding-left:2px}.journal table,.journal th{font-size:10px}}
 @media(max-width:356px){.journal table{font-size:9.5px}.journal table th{font-size:9.5px}.journal th:first-child{width:20%}.journal table td{padding-left:1px}}
 /* Inspect the same region on both synchronized video surfaces. */
@@ -206,10 +206,10 @@ select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:
 .journal table:not(.people table) th:first-child{box-shadow:5px 0 7px -4px var(--ink)}
 .frameStub{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
 
-.cuts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex-wrap:wrap}
+.cuts{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));flex-wrap:wrap}
 .cuts button{min-height:36px;font-size:12px}
-.cuts button:nth-child(6n+1){border-left:0}
-.cuts button:nth-child(n+7){border-top:1px solid #56453d}
+.cuts button:nth-child(7n+1){border-left:0}
+.cuts button:nth-child(n+8){border-top:1px solid #56453d}
 .cuts button span{font-size:12px;margin-right:0}
 .journal .people table{display:block;overflow-x:auto;max-width:100%;direction:rtl}
 .journal .people table :is(thead,tbody){display:table;width:100%;table-layout:fixed;direction:ltr;min-width:calc(var(--measure-width) - 290px)}

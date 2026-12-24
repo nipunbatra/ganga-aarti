@@ -30,7 +30,7 @@ A smaller gap indicates a closer match for that particular measurement. A differ
 Use Python 3 with NumPy and OpenCV. From the gallery repository root, use `tools/measure.py`. Supply a local copy of the reference video with the original frame numbering. Pass the versions to compare as positional arguments.
 
 ```sh
-python3 tools/measure.py 7 8 9 10 11 12 --reference /path/to/recording.mp4 --docs docs --out docs
+python3 tools/measure.py 7 8 9 10 11 12 13 --reference /path/to/recording.mp4 --docs docs --out docs
 python3 tools/check_details.py docs
 ```
 

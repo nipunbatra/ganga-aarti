@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V13 · Fire and brass](https://nipunbatra.github.io/ganga-aarti/?v=13&frame=494)
+
+In the [overhead view](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=13&from=10&detail=lamp&frame=494), separate wicks burn around the base of the lamp. Smoke drifts clear of its crown. The darker upper tiers and recessed feet leave the firelight to pick out the brass edges. The [index fingers](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=13&from=10&detail=hands&frame=462) shift as the wrists tip. Smaller reflections on the watch and palms and a warmer light across the brow change the expression in the [portrait](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=13&from=10&detail=face&frame=494).
+
+Cycles rendered frames 406–517 again at 1920 × 1080. The wide shots come from V12. Across the 112 paired close-ups, the face brightness gap fell from 4.38 to 0.54 gray levels and the hands from 4.84 to 1.09. The lamp contrast gap fell from 4.18 to 1.06. The space around the lamp is too dark, with a brightness gap of 12.06, up from 5.93. The fingers still look stiff where they meet the brass. The far rows of the crowd repeat some poses.
+
+The [24-second comparison](https://nipunbatra.github.io/ganga-aarti/v10-v13.mp4) puts V10 above V13 at four-fifths speed. Each panel shows the same frame number. The five views cover the lift, expression, grip, brass and audience.
+
 ## [V12 · A river of faces](https://nipunbatra.github.io/ganga-aarti/?v=12&frame=549)
 
 Seven priests lower their lamps before lifting them in staggered arcs. Each of the 250 new frames has its own elbow and wrist poses. The tiered burners give way to four shallow trays, a burning rim and a crown on [the return](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=12&from=10&frame=605). On the steps, six extra onlookers lean into the view. Eighteen face variants, twelve revised hairstyles, a second phone and a reconstructed hand change [the front row](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=12&from=10&detail=crowd&frame=549). The portrait comes from V11.

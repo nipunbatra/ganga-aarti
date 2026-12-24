@@ -52,6 +52,12 @@
         "contrast": 31.652,
         "edge": 4.764,
         "change": 3.851
+      },
+      "v13": {
+        "brightness": 126.459,
+        "contrast": 31.651,
+        "edge": 4.766,
+        "change": 3.851
       }
     },
     "gap": {
@@ -90,6 +96,12 @@
         "contrast": 5.291,
         "edge": 1.002,
         "change": 3.794
+      },
+      "v13": {
+        "brightness": 18.221,
+        "contrast": 5.291,
+        "edge": 1.001,
+        "change": 3.793
       }
     }
   },
@@ -146,6 +158,12 @@
         "contrast": 33.565,
         "edge": 7.553,
         "change": 2.827
+      },
+      "v13": {
+        "brightness": 87.833,
+        "contrast": 38.282,
+        "edge": 8.082,
+        "change": 2.937
       }
     },
     "gap": {
@@ -184,6 +202,12 @@
         "contrast": 6.758,
         "edge": 3.705,
         "change": 1.483
+      },
+      "v13": {
+        "brightness": 0.536,
+        "contrast": 2.042,
+        "edge": 3.175,
+        "change": 1.559
       }
     }
   },
@@ -240,6 +264,12 @@
         "contrast": 28.324,
         "edge": 8.014,
         "change": 2.306
+      },
+      "v13": {
+        "brightness": 74.765,
+        "contrast": 25.984,
+        "edge": 6.786,
+        "change": 1.869
       }
     },
     "gap": {
@@ -278,6 +308,12 @@
         "contrast": 7.657,
         "edge": 2.007,
         "change": 1.259
+      },
+      "v13": {
+        "brightness": 1.088,
+        "contrast": 5.317,
+        "edge": 0.779,
+        "change": 0.908
       }
     }
   },
@@ -334,6 +370,12 @@
         "contrast": 34.055,
         "edge": 4.772,
         "change": 1.697
+      },
+      "v13": {
+        "brightness": 85.697,
+        "contrast": 29.634,
+        "edge": 4.193,
+        "change": 1.51
       }
     },
     "gap": {
@@ -372,6 +414,12 @@
         "contrast": 4.181,
         "edge": 0.605,
         "change": 0.97
+      },
+      "v13": {
+        "brightness": 12.06,
+        "contrast": 1.062,
+        "edge": 0.116,
+        "change": 1.019
       }
     }
   },
@@ -428,6 +476,12 @@
         "contrast": 47.906,
         "edge": 13.412,
         "change": 6.937
+      },
+      "v13": {
+        "brightness": 106.137,
+        "contrast": 47.906,
+        "edge": 13.413,
+        "change": 6.938
       }
     },
     "gap": {
@@ -466,6 +520,12 @@
         "contrast": 1.655,
         "edge": 4.841,
         "change": 3.656
+      },
+      "v13": {
+        "brightness": 16.479,
+        "contrast": 1.657,
+        "edge": 4.84,
+        "change": 3.658
       }
     }
   }
