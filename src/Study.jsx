@@ -1,4 +1,5 @@
 import {cuts,valid} from './cuts'
+import poses from './poses.json'
 import React,{useEffect,useRef,useState} from 'react'
 import {CaretLeft,CaretRight,X,ArrowUpRight,DownloadSimple,LinkSimple,Check} from '@phosphor-icons/react'
 
@@ -9,17 +10,23 @@ const measures=[
 ]
 const stamp=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')
 const bounded=n=>Math.max(0,Math.min(899,n))
-function Still({version,i}){
+function Still({version,i,marks}){
+ const p=poses.points['v'+version]?.[i+1]
  const el=useRef()
  const seek=()=>{if(el.current.readyState>=1)el.current.currentTime=(i+.35)/30}
  useEffect(seek,[i])
  return <figure>
    <video ref={el} muted playsInline preload="auto" src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
+   {marks&&p&&<svg viewBox="0 0 512 288" className="points" aria-label="Marked points for the eye and lamp grip">
+     <line x1={p[0]} x2={p[2]} y1={p[1]} y2={p[3]} stroke="white" strokeDasharray="4 3" strokeWidth="1.4"/>
+     {[0,2].map(t=><circle key={t} cx={p[t]} cy={p[t+1]} r="4" fill={t===0?'#96edff':'#ffbd5b'} stroke="#1e1511" strokeWidth="1.4"/>)}
+   </svg>}
    <figcaption>V{version} · {cuts[version-1].title}</figcaption>
  </figure>
 }
 export default function Study({start,close,version}){
  const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>1?version-1:2))
+ const [marks,show]=useState(()=>new URL(location.href).searchParams.has('marks'))
  const [right,setRight]=useState(version)
  const [match,choose]=useState(()=>new URL(location.href).searchParams.get('ref')==='old'?'real':'hikewith')
  const opts=cuts.map(c=><option key={c.id} value={c.id}>V{c.id} · {c.title}</option>)
@@ -43,7 +50,7 @@ export default function Study({start,close,version}){
  const link=standing?'https://www.youtube.com/watch?v=bobXwrCV0Y0&t='+Math.floor(row.hikewith_seconds)+'s':row&&(row.source_link+(row.source_link.includes('youtube.com')?'&t='+Math.floor(row.source_seconds)+'s':'#t='+row.source_seconds))
  async function share(){
     const url=new URL(location.href)
-    url.search='?compare=1&v='+right+'&from='+left+(match==='real'?'&ref=old':'')+'&frame='+(frame+1)
+    url.search='?compare=1&v='+right+'&from='+left+(marks?'&marks=1':'')+(match==='real'?'&ref=old':'')+'&frame='+(frame+1)
     try{
       await navigator.clipboard.writeText(url.href)
       copy(true);clearTimeout(timer.current);timer.current=setTimeout(()=>copy(false),1900)
@@ -62,7 +69,7 @@ export default function Study({start,close,version}){
         <select aria-label="Left version" value={left} onChange={e=>{const n=+e.target.value;if(n===right)setRight(left);setLeft(n);copy(false)}}>{opts}</select>
         <select aria-label="Right version" value={right} onChange={e=>{const n=+e.target.value;if(n===left)setLeft(right);setRight(n);copy(false)}}>{opts}</select>
      </div>
-     <div className="pair"><Still key={'left'+left} version={left} i={frame}/><Still key={'right'+right} version={right} i={frame}/></div>
+     <div className="pair"><Still key={'left'+left} version={left} i={frame} marks={marks}/><Still key={'right'+right} version={right} i={frame} marks={marks}/></div>
      <div className="shuttle">
        <button aria-label="Previous frame" disabled={!frame} onClick={()=>seek(frame-1)}><CaretLeft size={20}/></button>
        <output>{String(frame+1).padStart(3,'0')} / 900</output>
@@ -71,6 +78,10 @@ export default function Study({start,close,version}){
        <span>{stamp(frame/30)}</span>
        <button onClick={share} title="Copy comparison link" aria-label={copied?'Link copied':'Copy comparison link'}>{copied?<Check size={20}/>:<LinkSimple size={20}/>}</button>
      </div>
+     {frame>=405&&frame<517&&<div className="marks inspect">
+       <button aria-pressed={marks} onClick={()=>{show(!marks);copy(false);if(!marks&&!poses.points.hikewith[frame+1])seek(Object.keys(poses.points.hikewith).map(Number).sort((x,y)=>Math.abs(x-frame-1)-Math.abs(y-frame-1))[0]-1)}}>{marks?'Hide marks':'Show marks'}</button>
+       {marks&&<><span><b>Eye</b> · <em>Grip</em></span>{Object.keys(poses.points.hikewith).map(i=><button aria-current={+i===frame+1} onClick={()=>{seek(+i-1)}} key={i}>{i}</button>)}</>}
+     </div>}
      {row?<div className="results">
        <section>
         <div className="tiny">Reference recording</div>

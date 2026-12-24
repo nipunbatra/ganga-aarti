@@ -4,6 +4,7 @@ export const cuts = [
  {id:3,title:'Portrait',method:'Blender + Metal',change:'A closer lens reveals sculpted eyelids, individual strands of hair, a curled grip and two woven ends of the stole. The wrist still looks rigid and the neck meets the jaw abruptly.',grades:[2,1,2,2]},
  {id:4,title:'Wick light',method:'Cycles portrait',change:'Frames 406–517 move to Blender Cycles with skin textures, cloth folds, flickering wicks and reflections in the brass. The other six shots retain V3. The hands still close around the handle as a single unit.',grades:[2,1,2,2]},
  {id:5,title:'River mist',method:'Blender Cycles',change:'All seven shots now render in Cycles. Smoke rises through pools of light, ripples break the reflections and small eyelid movements soften the profile. The hands stay stiff as the lamp changes direction.',grades:[2,1,2,2]},
+ {id:6,title:'Overhead',method:'Blender Cycles',change:'Three new views follow a standing priest. Both hands share a curved brass handle. The sleeves end above a continuous moving elbow. A side view looks between spectators. The river shots still show the earlier kneeling group.',grades:[2,2,2,2]},
 ]
 export const latest=cuts.length
 export const valid=(q,fallback)=>cuts.some(c=>c.id===Number(q))?Number(q):fallback

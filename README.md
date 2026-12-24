@@ -44,3 +44,13 @@ The recordings inform the visual study only. V5 uses Blender Cycles for the full
 Run `python3 tools/score.py` to regenerate the six tables in `docs/scores.json`. Each value is a mean absolute error over the indicated frames. Lower values indicate closer statistics on that one axis. The three portrait tables deliberately fix the interval at frames 406–517. We show all eight measures because a good brightness match can coexist with poor anatomy. The separately labeled visual review is a judgment of the renders, independent of the statistics.
 
 Two silent generated Veo 3.1 Fast reference clips provide a second target. They are excluded from the films and this repository. The synthetic comparisons use 362 frames. We pair frames 277–405 with the group clip starting at 3.39 seconds, frames 406–517 with the profile starting at 2.74 seconds, and frames 518–638 with the group clip starting at 0.14 seconds. Each index is the nearest frame at 24 fps. Motion resets at shot boundaries. These are approximate matches to shot type and gesture, with no pixel alignment or attempt to measure identity.
+
+## Pose study
+
+[Inspect the eye and grip marks](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=6&from=5&marks=1&frame=462). The [pose table](docs/pose.csv) contains five observations per source at film frames 406, 434, 462, 490 and 517. The annotations are visual estimates on a 512 × 288 grid, measured right and down from the upper left. Use the nearer visible eye in profile, the center between eyes for a frontal face and the center of the load-bearing grip. When both hands hold the lamp, mark their midpoint. Exclude the bell hand.
+
+Grip height equals `100 × (eye_y − grip_y) / 288`. Positive means above the eyes. The height gap averages the absolute difference from the chosen reference at each of the five moments. The position gap averages the Euclidean distances between corresponding points in the image, as a percentage of picture height. It is sensitive to camera choice. A few pixels of uncertainty are expected. Comparing the standing hold with a kneeling sweep mostly measures the difference in gesture. These five samples cannot assess joint motion or anatomical realism on their own.
+
+Run `python3 tools/score.py` before `npm run build` after a change to the measurements. The script also writes the checked coordinates and aggregates to `src/poses.json`. Selecting **Show marks** in the comparison jumps to the nearest measured frame. The blue dot marks the eye and the gold dot marks the grip.
+
+V6 uses new Cycles frames 277–638 based on the standing sequence. V5 supplies the original river views and the opening. The location study is an interpretation. The chronology of the montage does not represent an unbroken performance.

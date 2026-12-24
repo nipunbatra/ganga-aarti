@@ -21,3 +21,29 @@ data={'youtube':scores('hikewith',277,638),'overhead':scores('hikewith',406,517)
 for ref,val in data.items():
     print(ref)
     for k,values in val.items():print(k,values)
+# Five manually marked positions per cut on a 512 by 288 review grid.
+# Keep the signs so anyone can inspect whether the lamp is above the eyes.
+from math import hypot
+poses={}
+for r in DictReader((docs/'pose.csv').open()):
+    f=int(r['film_frame'])
+    xy=[int(r[k]) for k in ('eye_x','eye_y','grip_x','grip_y')]
+    assert all(0<=x<(288 if i%2 else 512) for i,x in enumerate(xy))
+    poses.setdefault(r['source'],{})[f]=xy
+assert set(poses)==set(versions+['hikewith','veo'])
+assert all(sorted(row)==[406,434,462,490,517] for row in poses.values())
+def height(p):
+    return (p[1]-p[3])/2.88
+def distance(p,q):
+    return fmean(hypot(p[i]-q[i],p[i+1]-q[i+1]) for i in (0,2))/2.88
+def avg(values):
+    return round(fmean(values),1)
+summary={}
+for source in ['hikewith','veo']:
+    ref=poses[source]
+    summary[source]={
+        'height':avg(map(height,ref.values())),
+        'gap':[avg(abs(height(p)-height(ref[i])) for i,p in poses[v].items()) for v in versions],
+        'distance':[avg(distance(p,ref[i]) for i,p in poses[v].items()) for v in versions]}
+    print(source,summary[source])
+(docs.parent/'src'/'poses.json').write_text(json.dumps({'points':poses,'summary':summary},indent=2)+'\n')

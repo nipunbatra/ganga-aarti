@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V6 · Overhead](https://nipunbatra.github.io/ganga-aarti/?v=6&frame=494)
+
+A new 362-frame standing sequence follows [Hikewith traveller’s lamp line, overhead hold and return](https://www.youtube.com/watch?v=bobXwrCV0Y0&t=56s). Both hands grip the new curved lamp. Fourteen arm surfaces turn with the elbow bend, and the camera looks past the crowd on the return. The brass, peach cloth, smoke and floodlights are Blender elements. The four outside shots retain V5, so the wider views still show a kneeling group.
+
+[Five hand-marked moments](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=6&from=5&marks=1&frame=462) put the V6 grip an average 11.5% of picture height above the eyes, compared with 12.4% for the standing reference. The absolute height gap rounds to 1.0 percentage point. With the kneeling Veo target that same error rises to 43.3 points. These are two different actions. The marks say little about skin or fingers, and the observers still share facial features.
+
+Across the 362 matched frames, seven of eight gaps to the new recording fell. Brightness dropped from 11.47 to 5.18 levels, contrast from 8.18 to 3.85 and frame change from 4.56 to 1.38. The shadow gap grew from 5.30 to 6.81 percentage points. All eight gaps improved over the 112-frame hold. The next priority is consistent clothing and movement in the wider shots.
+
 ## [V5 · River mist](https://nipunbatra.github.io/ganga-aarti/?v=5&frame=494)
 
 All 900 frames now render inside Blender Cycles, including the water, flicker, lit volumes and focus changes. The 720p native render is scaled to 1080p for viewing. The gallery adds a fifth real reference for 362 frames, including an [overhead hold](https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s).

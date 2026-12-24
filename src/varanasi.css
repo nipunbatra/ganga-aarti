@@ -164,3 +164,13 @@ select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:
 .journal>div,.results>section{min-width:0}
 .journal table td{padding-left:5px}
 @media(max-width:430px){.journal table td{padding-left:3px}.journal th:first-child{width:25%}.journal td{line-height:2.75}.results select{max-width:88%}}
+
+.poseBlock{margin-block:24px;padding-top:19px;border-top:1px solid var(--edge)}
+.poseBlock h3{font:500 27px/1.23 var(--serif);margin-bottom:12px}
+.marks{display:flex;align-items:center;gap:5px 14px;flex-wrap:wrap;color:#cbc4c1;font:500 12px var(--mono)}
+.marks a,.marks button{display:inline-flex;align-items:center;min-height:32px;padding-inline:2px;font:500 12px var(--mono);color:var(--gold)}
+.marks button:first-child{font:600 13px Manrope,sans-serif}
+.marks b{font-weight:500;color:#96edff}.marks em{font-style:normal;color:#ffbd5b}
+.marks button[aria-current=true]{text-decoration:underline;text-underline-offset:4px;color:white}
+.inspect{margin:-5px 0 9px}.points{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+@media(max-width:520px){.inspect{gap:3px 9px}.inspect button{padding:0;font-size:11px}.inspect span{font-size:11px}.inspect button:first-child{font-size:12px}}

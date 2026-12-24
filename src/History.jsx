@@ -1,11 +1,15 @@
 import React,{useEffect,useState} from 'react'
 import {ArrowUpRight,DownloadSimple} from '@phosphor-icons/react'
-import {cuts} from './cuts'
+import {cuts,latest} from './cuts'
+import poses from './poses.json'
 const labels={luma:'Brightness',contrast:'Contrast',motion:'Frame change',edge:'Edge strength',shadows_pct:'Shadows (pp)',highlights_pct:'Highlights (pp)',span:'Tonal range',red_minus_blue:'Red minus blue'}
 const choices={youtube:'Hikewith · 362 frames',overhead:'Overhead vs Hikewith · 112 frames',recordings:'Recordings · 900 frames',synthetic:'Veo · 362 frames',portrait:'Portrait vs Veo · 112 frames',ritual:'Portrait vs recording · 112 frames'}
 export default function History(){
  const [section,set]=useState('youtube'), [scores,load]=useState(null)
  useEffect(()=>{fetch('scores.json?v='+cuts.length).then(r=>r.json()).then(load).catch(()=>load(false))},[])
+ const [ref,select]=useState('hikewith')
+ const result=poses.summary[ref]
+ const poseLink=i=>'?compare=1&v='+latest+'&from=5&marks=1&frame='+i
  const headers=cuts.map(c=><th key={c.id}>V{c.id}</th>)
  return <section className="journal" id="changes">
    <div>
@@ -26,6 +30,19 @@ export default function History(){
        {scores[section][k].map((v,i,a)=><td className={v===Math.min(...a)?'best':''} key={i}>{v.toFixed(2)}</td>)}
      </tr>)}
     </tbody></table>:<p>{scores===false?'The CSV contains the measurements.':'Loading scores…'}</p>}
+    <section className="poseBlock" id="pose">
+     <h3>How high is the lamp?</h3>
+     <select value={ref} aria-label="Pose reference" onChange={e=>select(e.target.value)}>
+        <option value="hikewith">Standing hold · Hikewith</option>
+        <option value="veo">Kneeling sweep · Veo</option>
+     </select>
+     <p>Across five hand-marked frames the grip averages {Math.abs(result.height)}% of the picture height {result.height>0?'above':'below'} the eyes in this reference. The two gestures have different targets.</p>
+     <table><thead><tr><th>Gap</th>{headers}</tr></thead>
+       <tbody>{[['Height','gap'],['Position','distance']].map(([name,k])=><tr key={k}><th>{name}</th>{result[k].map((v,i,a)=><td key={i} className={v===Math.min(...a)?'best':''}>{v.toFixed(1)}</td>)}</tr>)}</tbody>
+     </table>
+     <p>Height measures how far the grip is above or below the eyes. Position measures where both points fall in the picture. Both gaps use a percentage of frame height. Lower is closer. Small differences can come from marking by hand.</p>
+     <div className="marks"><span>See marks</span>{Object.keys(poses.points.hikewith).map(i=><a key={i} href={poseLink(i)}>{i}</a>)}</div>
+    </section>
     <details>
      <summary>How do the people look?</summary>
      <p>A visual review of frames 406–517, checked at the beginning, middle and end of each shot. These are editorial judgments. A 0 means absent or implausible, 1 means visibly simplified, 2 means plausible with visible flaws, and 3 means convincing throughout the shot.</p>
@@ -35,6 +52,7 @@ export default function History(){
     </details>
     <p>Veo supplied two synthetic lighting and pose references. The films contain no Veo footage. The five recordings show different angles and gestures. The Hikewith comparison follows the standing lift. The Veo portrait follows a kneeling priest.</p>
     <div className="flex flex-wrap gap-6">
+      <a href="pose.csv" download><DownloadSimple size={16}/>Pose data</a>
       <a href="frames.csv" download><DownloadSimple size={16}/>Frame data</a>
       <a href="https://github.com/nipunbatra/ganga-aarti#frame-study" rel="noreferrer" target="_blank">Method <ArrowUpRight size={15}/></a>
     </div>

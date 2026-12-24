@@ -12,6 +12,7 @@ const updated=[
   [0,'A floating diya'],[135,'The ghats'],[276,'Seven lamps'],[405,'Brass & flame'],
   [517,'The lift'],[638,'The gathering'],[749,'Night on the river']
 ]
+const standing=[updated[0],updated[1],[276,'Along the line'],[405,'Overhead'],[517,'The return'],updated[5],updated[6]]
 const rate=30
 const pad=x=>String(x).padStart(2,'0')
 const at=i=>Math.max(0,Math.min(899,Math.round(i)))
@@ -32,9 +33,9 @@ function Notes({close}){
     <p>This short imagines a view from the water. It condenses the ceremony into seven shots. The architecture and choreography are artistic interpretations.</p>
     <h3>Making the film</h3>
     <p>Python builds the ghats and animates the figures in Blender. V5 renders all seven shots in Blender Cycles, including the smoke, cloth and river reflections. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh. From V3, the figures use reshaped geometry from Infinite, a 3D head scan by Lee Perry-Smith, with modeled eyes, hair and facial details.</p>
-    <p>The water, bells and crowd are generated sound effects from Sound. Each web copy is 1080p with optional captions. V5 comes from a native 720p render.</p>
+    <p>The water, bells and crowd are generated sound effects from Sound. Each web copy is 1080p with optional captions. From V5 onward each cut comes from native 720p renders.</p>
     <h3>From blue hour to firelight</h3>
-    <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. Watch the small delay between one priest’s wrist and the next.</p>
+    <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. In V6, the middle three shots follow a standing priest who raises the lamp above his eyes with both hands. The camera moves from the edge of the platform to a place among the spectators.</p>
     <p>Each film frame is paired with a moment from one of four recordings. For frames 277–638 you can also select the standing lift in a fifth recording. The measurements describe light, color and movement. They cannot measure how well the animation captures the ceremony.</p>
     <a href="https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s" target="_blank" rel="noreferrer">Hikewith traveller · Standing lift <ArrowUpRight/></a>
     <a href="https://www.youtube.com/watch?v=6uj1Avbvleg" target="_blank" rel="noreferrer">WildFilmsIndia · Floating diya <ArrowUpRight/></a>
@@ -54,7 +55,7 @@ function Film(){
  const v=useRef(),timer=useRef(),pending=useRef(start),resume=useRef(false)
  const [version,setVersion]=useState(initial)
  const [study,setStudy]=useState(comparing?(query.has('frame')?start:coverFrame):null)
- const src='v'+version+'.mp4', shots=version>=2?updated:original
+ const src='v'+version+'.mp4', shots=version>=6?standing:version>=2?updated:original
  const [frame,setFrame]=useState(start),[opened,setOpened]=useState(query.has("frame")&&!comparing)
  const [notes,setNotes]=useState(false),[copied,setCopied]=useState(false)
  const [end,setEnd]=useState(false),[bad,setBad]=useState(false),[wait,setWait]=useState(false)
