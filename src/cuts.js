@@ -8,6 +8,7 @@ export const cuts = [
  {id:7,title:'Along the ghats',method:'Blender Cycles',change:'The same standing performers now appear from the boats and from the bank. The canopy, distant lights, diya and reflections change in 538 frames. The three lamp views retain V6, including the repeated faces in the crowd.',grades:[2,2,2,2]},
  {id:8,title:'The hold',method:'Blender Cycles',change:'The camera follows the raised weight for 112 frames. The priest lowers his chin and blinks. A new thumb and curled fingers wrap each rail as the wrists turn. The light catches the bottom rim and the top wick. The audience still uses V7.',grades:[2,2,2,2]},
  {id:9,title:'Among the crowd',method:'Blender Cycles',change:'A lower view follows the lamp line. From the steps, 112 spectators shift their heads, pray, watch a drummer or lift a phone. Another 238 ride the boats. Some head shapes and poses still repeat. The overhead hold stays as in V8.',grades:[2,2,2,2]},
+ {id:10,title:'Light on the face',method:'Blender Cycles',change:'Light from the lower plate crosses the priest’s brow. His jaw relaxes during the hold. A new calculation of both elbows turns the lamp and brings the two grips into view. The seated and river crowds carry over from V9.',grades:[2,2,2,2]},
 ]
 export const latest=cuts.length
 export const valid=(q,fallback)=>cuts.some(c=>c.id===Number(q))?Number(q):fallback

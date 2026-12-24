@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V10 · Light on the face](https://nipunbatra.github.io/ganga-aarti/?v=10&frame=494)
+
+For the [overhead portrait](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=10&from=7&detail=face&frame=494), the light reflected from the lamp now reaches the brow and cheek. The jaw relaxes with the breath. Moving the elbows outward and turning the lamp exposes [both grips](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=10&from=7&detail=hands&frame=462). Blender Cycles rendered 112 new frames at 1920 × 1080. V9 supplies the other six shots, including [the spectators](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=10&from=7&detail=crowd&frame=549).
+
+Across those 112 frames the mean brightness gap to the recording fell from 21.04 in V9 to 5.07 in V10 around the face and from 1.47 to 0.75 around the hands. Hand contrast, edge strength and frame change also moved closer. The face lost contrast accuracy, with a gap of 5.85 against 3.07 in V9. The average distance between five pairs of marked features and the recording rose from 0.8% to 1.3% of picture height. The fingers still hold one shape for most of the lift.
+
+Across the three paired shots, the full-frame brightness gap fell from 13.20 to 10.76. V7 was closer at 5.18. The wide lamp line remains too bright, and some seated spectators repeat the same pose. The [method and measurements](DETAILS.md) separate these wide shots from the close-up.
+
 ## [V9 · Among the crowd](https://nipunbatra.github.io/ganga-aarti/?v=9&frame=549)
 
 The [view from the steps](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=9&from=7&detail=crowd&frame=549) now includes 112 spectators with 15 head variants, head turns, jewelry, prayers, a hand drum and a one-handed phone grip. Another 238 modeled passengers ride the moving boats. They use 29 shared variations. Some hairstyles and seating positions still repeat, particularly at the far right.

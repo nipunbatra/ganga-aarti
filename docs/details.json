@@ -34,6 +34,12 @@
         "contrast": 27.736,
         "edge": 5.147,
         "change": 2.455
+      },
+      "v10": {
+        "brightness": 134.194,
+        "contrast": 27.737,
+        "edge": 5.147,
+        "change": 2.453
       }
     },
     "gap": {
@@ -52,6 +58,12 @@
       "v9": {
         "brightness": 24.235,
         "contrast": 7.933,
+        "edge": 1.235,
+        "change": 3.99
+      },
+      "v10": {
+        "brightness": 24.236,
+        "contrast": 7.932,
         "edge": 1.235,
         "change": 3.99
       }
@@ -92,6 +104,12 @@
         "contrast": 37.27,
         "edge": 7.486,
         "change": 2.899
+      },
+      "v10": {
+        "brightness": 82.864,
+        "contrast": 34.474,
+        "edge": 8.125,
+        "change": 3.199
       }
     },
     "gap": {
@@ -112,6 +130,12 @@
         "contrast": 3.069,
         "edge": 3.772,
         "change": 1.524
+      },
+      "v10": {
+        "brightness": 5.074,
+        "contrast": 5.849,
+        "edge": 3.133,
+        "change": 1.786
       }
     }
   },
@@ -150,6 +174,12 @@
         "contrast": 30.934,
         "edge": 8.279,
         "change": 2.697
+      },
+      "v10": {
+        "brightness": 76.411,
+        "contrast": 25.956,
+        "edge": 6.911,
+        "change": 2.028
       }
     },
     "gap": {
@@ -170,6 +200,12 @@
         "contrast": 10.267,
         "edge": 2.271,
         "change": 1.639
+      },
+      "v10": {
+        "brightness": 0.748,
+        "contrast": 5.289,
+        "edge": 0.904,
+        "change": 1.022
       }
     }
   },
@@ -208,6 +244,12 @@
         "contrast": 47.04,
         "edge": 13.515,
         "change": 7.178
+      },
+      "v10": {
+        "brightness": 103.059,
+        "contrast": 47.041,
+        "edge": 13.515,
+        "change": 7.173
       }
     },
     "gap": {
@@ -228,6 +270,12 @@
         "contrast": 1.909,
         "edge": 4.738,
         "change": 3.684
+      },
+      "v10": {
+        "brightness": 19.557,
+        "contrast": 1.91,
+        "edge": 4.738,
+        "change": 3.682
       }
     }
   }
