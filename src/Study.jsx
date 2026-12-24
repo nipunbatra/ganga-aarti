@@ -1,7 +1,7 @@
 import {cuts,valid} from './cuts'
 import poses from './poses.json'
 import React,{useEffect,useRef,useState} from 'react'
-import {CaretLeft,CaretRight,X,ArrowUpRight,DownloadSimple,LinkSimple,Check} from '@phosphor-icons/react'
+import {CaretLeft,CaretRight,X,ArrowUpRight,DownloadSimple,LinkSimple,Check,Play,Pause} from '@phosphor-icons/react'
 
 const titles={A:'From the river · Kasyap',B:'On the ghat · Davide Mauro',D:'Floating diya · WildFilmsIndia',E:'Lamp sequence · WildFilmsIndia'}
 const measures=[
@@ -10,11 +10,11 @@ const measures=[
 ]
 const stamp=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')
 const bounded=n=>Math.max(0,Math.min(899,n))
-function Still({version,i,marks}){
+function Still({version,i,marks,playing}){
  const p=poses.points['v'+version]?.[i+1]
  const el=useRef()
  const seek=()=>{if(el.current.readyState>=1)el.current.currentTime=(i+.35)/30}
- useEffect(seek,[i])
+ useEffect(()=>{if(!playing)seek()},[i,playing])
  return <figure>
    <video ref={el} muted playsInline preload="auto" src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
    {marks&&p&&<svg viewBox="0 0 512 288" className="points" aria-label="Marked points for the eye and lamp grip">
@@ -25,14 +25,45 @@ function Still({version,i,marks}){
  </figure>
 }
 export default function Study({start,close,version}){
- const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>1?version-1:2))
+ const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version===7&&start>=276&&start<638?5:version>1?version-1:2))
  const [marks,show]=useState(()=>new URL(location.href).searchParams.has('marks'))
  const [right,setRight]=useState(version)
  const [match,choose]=useState(()=>new URL(location.href).searchParams.get('ref')==='old'?'real':'hikewith')
  const opts=cuts.map(c=><option key={c.id} value={c.id}>V{c.id} · {c.title}</option>)
- const ref=useRef(),timer=useRef()
+ const ref=useRef(),timer=useRef(),pair=useRef()
+ const [playing,run]=useState(false),[issue,problem]=useState(false)
  const [frame,move]=useState(start),[data,setData]=useState(null),[copied,copy]=useState(false)
- const seek=n=>{move(bounded(n));copy(false)}
+ const seek=n=>{run(false);move(bounded(n));copy(false)}
+ function toggle(){
+    problem(false);copy(false)
+    if(!playing&&frame===899)move(0)
+    run(!playing)
+ }
+ useEffect(()=>{
+    if(!playing)return
+    const [a,b]=pair.current.querySelectorAll('video')
+    let cancel=false,raf
+    function sync(){
+      if(cancel)return
+      if(a.ended||b.ended){seek(899);return}
+      if(!b.seeking&&!a.seeking&&a.readyState>=2&&b.readyState>=2){
+        const diff=b.currentTime-a.currentTime
+        if(Math.abs(diff)>.056)a.currentTime=b.currentTime
+        a.playbackRate=.5+Math.max(-.027,Math.min(.027,diff*.55))
+        move(bounded(Math.floor(b.currentTime*30)))
+      }
+      raf=requestAnimationFrame(sync)
+    }
+    const start=frame===899?0:frame
+    for(const el of [a,b]){
+      el.muted=true;el.playbackRate=.5
+      if(el.readyState>=1)el.currentTime=(start+.35)/30
+    }
+    Promise.all([a.play(),b.play()]).then(()=>{if(!cancel)sync()}).catch(()=>{
+      if(!cancel){problem(true);run(false)}
+    })
+    return ()=>{cancel=true;cancelAnimationFrame(raf);a.pause();b.pause()}
+ },[playing,left,right])
  useEffect(()=>{
    const d=ref.current
    d.showModal()
@@ -49,6 +80,7 @@ export default function Study({start,close,version}){
  const standing=!!row?.hikewith_frame&&match==='hikewith'
  const link=standing?'https://www.youtube.com/watch?v=bobXwrCV0Y0&t='+Math.floor(row.hikewith_seconds)+'s':row&&(row.source_link+(row.source_link.includes('youtube.com')?'&t='+Math.floor(row.source_seconds)+'s':'#t='+row.source_seconds))
  async function share(){
+    run(false)
     const url=new URL(location.href)
     url.search='?compare=1&v='+right+'&from='+left+(marks?'&marks=1':'')+(match==='real'?'&ref=old':'')+'&frame='+(frame+1)
     try{
@@ -58,7 +90,8 @@ export default function Study({start,close,version}){
  }
  return <dialog className="study" ref={ref} aria-labelledby="comparison" onClose={()=>close(frame)}
   onClick={e=>{if(e.target===ref.current)close(frame)}} onKeyDown={e=>{
-    if(['ArrowRight','ArrowLeft'].includes(e.key)){e.preventDefault();seek(frame+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?30:1))}
+    if(e.key===' '&&!e.target.closest('select,button,input')){e.preventDefault();toggle()}
+    if(['ArrowRight','ArrowLeft'].includes(e.key)&&!e.target.closest('select')){e.preventDefault();seek(frame+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?30:1))}
   }}>
    <article>
      <div className="flex items-center justify-between">
@@ -66,11 +99,12 @@ export default function Study({start,close,version}){
         <button aria-label="Close comparison" className="p-2" onClick={()=>close(frame)}><X size={24}/></button>
      </div>
      <div className="choosers">
-        <select aria-label="Left version" value={left} onChange={e=>{const n=+e.target.value;if(n===right)setRight(left);setLeft(n);copy(false)}}>{opts}</select>
-        <select aria-label="Right version" value={right} onChange={e=>{const n=+e.target.value;if(n===left)setLeft(right);setRight(n);copy(false)}}>{opts}</select>
+        <select aria-label="Left version" value={left} onChange={e=>{const n=+e.target.value;if(n===right)setRight(left);run(false);setLeft(n);copy(false)}}>{opts}</select>
+        <select aria-label="Right version" value={right} onChange={e=>{const n=+e.target.value;if(n===left)setLeft(right);run(false);setRight(n);copy(false)}}>{opts}</select>
      </div>
-     <div className="pair"><Still key={'left'+left} version={left} i={frame} marks={marks}/><Still key={'right'+right} version={right} i={frame} marks={marks}/></div>
+     <div className="pair" ref={pair}><Still key={'left'+left} version={left} i={frame} marks={marks} playing={playing}/><Still key={'right'+right} version={right} i={frame} marks={marks} playing={playing}/></div>
      <div className="shuttle">
+       <button className="playBoth" onClick={toggle} aria-label={playing?'Pause both films':'Play both at half speed'}>{playing?<Pause size={15} weight="fill"/>:<Play size={15} weight="fill"/>}<small>½×</small></button>
        <button aria-label="Previous frame" disabled={!frame} onClick={()=>seek(frame-1)}><CaretLeft size={20}/></button>
        <output>{String(frame+1).padStart(3,'0')} / 900</output>
        <button aria-label="Next frame" disabled={frame===899} onClick={()=>seek(frame+1)}><CaretRight size={20}/></button>
@@ -78,6 +112,7 @@ export default function Study({start,close,version}){
        <span>{stamp(frame/30)}</span>
        <button onClick={share} title="Copy comparison link" aria-label={copied?'Link copied':'Copy comparison link'}>{copied?<Check size={20}/>:<LinkSimple size={20}/>}</button>
      </div>
+     {issue&&<p>Playback paused. You can still compare one frame at a time.</p>}
      {frame>=405&&frame<517&&<div className="marks inspect">
        <button aria-pressed={marks} onClick={()=>{show(!marks);copy(false);if(!marks&&!poses.points.hikewith[frame+1])seek(Object.keys(poses.points.hikewith).map(Number).sort((x,y)=>Math.abs(x-frame-1)-Math.abs(y-frame-1))[0]-1)}}>{marks?'Hide marks':'Show marks'}</button>
        {marks&&<><span><b>Eye</b> · <em>Grip</em></span>{Object.keys(poses.points.hikewith).map(i=><button aria-current={+i===frame+1} onClick={()=>{seek(+i-1)}} key={i}>{i}</button>)}</>}

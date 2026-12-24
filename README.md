@@ -41,7 +41,7 @@ The recordings inform the visual study only. V5 uses Blender Cycles for the full
 
 ## Frame scores
 
-Run `python3 tools/score.py` to regenerate the six tables in `docs/scores.json`. Each value is a mean absolute error over the indicated frames. Lower values indicate closer statistics on that one axis. The three portrait tables deliberately fix the interval at frames 406–517. We show all eight measures because a good brightness match can coexist with poor anatomy. The separately labeled visual review is a judgment of the renders, independent of the statistics.
+Run `python3 tools/score.py` to regenerate the six overall and seven scene tables in `docs/scores.json`. Each value is a mean absolute error over the indicated frames. Lower values indicate closer statistics on that one axis. The three portrait tables deliberately fix the interval at frames 406–517. We show all eight measures because a good brightness match can coexist with poor anatomy. The separately labeled visual review is a judgment of the renders, independent of the statistics.
 
 Two silent generated Veo 3.1 Fast reference clips provide a second target. They are excluded from the films and this repository. The synthetic comparisons use 362 frames. We pair frames 277–405 with the group clip starting at 3.39 seconds, frames 406–517 with the profile starting at 2.74 seconds, and frames 518–638 with the group clip starting at 0.14 seconds. Each index is the nearest frame at 24 fps. Motion resets at shot boundaries. These are approximate matches to shot type and gesture, with no pixel alignment or attempt to measure identity.
 
@@ -54,3 +54,21 @@ Grip height equals `100 × (eye_y − grip_y) / 288`. Positive means above the e
 Run `python3 tools/score.py` before `npm run build` after a change to the measurements. The script also writes the checked coordinates and aggregates to `src/poses.json`. Selecting **Show marks** in the comparison jumps to the nearest measured frame. The blue dot marks the eye and the gold dot marks the grip.
 
 V6 uses new Cycles frames 277–638 based on the standing sequence. V5 supplies the original river views and the opening. The location study is an interpretation. The chronology of the montage does not represent an unbroken performance.
+
+V7 renders the four surrounding shots again to carry the standing performers through the wider views. The 362 middle frames reuse the same native render sequence as V6. Their pose marks are inherited. Independent web encodes can give slightly different measurements even when the source frames match. To compare the river changes, [jump to frame 694](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=7&from=6&frame=694). At a lamp frame the default comparison pairs V7 with the last kneeling cut, V5.
+
+## Arm motion
+
+V7 has 14 continuous forearm surfaces. Each reaches 293 mm from the elbow center. The grip anchor sits 286 mm from that center. In the rig the end of the forearm overlaps the palm by a nominal 7 mm. A geometry check tracks the distance between the center of the last ring and the grip anchor on each of the 765 frames after the opening diya. It uses linearly interpolated shape keys before surface subdivision.
+
+The [10,710 wrist measurements](docs/wrists.csv) give an absolute deviation from that 7 mm target of 0.12 mm at the median, 0.95 mm at the 95th percentile and 4.52 mm at the largest departure. The largest occurs at [frame 539](https://nipunbatra.github.io/ganga-aarti/?v=7&frame=539) on the fifth figure’s left arm. This checks attachment through the pose. It cannot assess the natural bend of a finger or the weight of the lamp.
+
+To regenerate the file with the V7 Blender project, run
+
+```sh
+blender -b /path/to/Varanasi-VII.blend --python-exit-code 1 -P tools/contact.py -- docs/wrists.csv
+```
+
+Use half-speed playback in the comparison to inspect the two silent views together. Pausing snaps both players to the same frame. The [standalone lift](https://nipunbatra.github.io/ganga-aarti/standing-lift.mp4) runs for 362 frames with the original sound effects.
+
+The **By scene** options in Frame scores use the standing recording for the middle three shots, with the original diya, river and ghat recordings for the four outer shots. Each option links to a representative frame.

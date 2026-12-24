@@ -17,6 +17,9 @@ assert sum(bool(r['veo_luma']) for r in rows)==362
 assert sum(bool(r['hikewith_luma']) for r in rows)==362
 assert [int(rows[i]['hikewith_frame']) for i in (276,405,517)]==[1707,1836,2089]
 data={'youtube':scores('hikewith',277,638),'overhead':scores('hikewith',406,517),'recordings':scores('real',1,900),'synthetic':scores('veo',277,638),'portrait':scores('veo',406,517),'ritual':scores('real',406,517)}
+edges=[1,136,277,406,518,639,750,901]
+for j,(start,stop) in enumerate(zip(edges,edges[1:]),1):
+    data[f'shot{j}']=scores('hikewith' if 3<=j<=5 else 'real',start,stop-1)
 (docs/'scores.json').write_text(json.dumps(data,ensure_ascii=False,indent=2)+'\n')
 for ref,val in data.items():
     print(ref)

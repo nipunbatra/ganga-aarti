@@ -35,7 +35,7 @@ function Notes({close}){
     <p>Python builds the ghats and animates the figures in Blender. V5 renders all seven shots in Blender Cycles, including the smoke, cloth and river reflections. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh. From V3, the figures use reshaped geometry from Infinite, a 3D head scan by Lee Perry-Smith, with modeled eyes, hair and facial details.</p>
     <p>The water, bells and crowd are generated sound effects from Sound. Each web copy is 1080p with optional captions. From V5 onward each cut comes from native 720p renders.</p>
     <h3>From blue hour to firelight</h3>
-    <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. In V6, the middle three shots follow a standing priest who raises the lamp above his eyes with both hands. The camera moves from the edge of the platform to a place among the spectators.</p>
+    <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. In V6, the middle three shots follow a standing priest who raises the lamp above his eyes with both hands. The camera moves from the edge of the platform to a place among the spectators. V7 carries that standing gesture into the wider views.</p>
     <p>Each film frame is paired with a moment from one of four recordings. For frames 277–638 you can also select the standing lift in a fifth recording. The measurements describe light, color and movement. They cannot measure how well the animation captures the ceremony.</p>
     <a href="https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s" target="_blank" rel="noreferrer">Hikewith traveller · Standing lift <ArrowUpRight/></a>
     <a href="https://www.youtube.com/watch?v=6uj1Avbvleg" target="_blank" rel="noreferrer">WildFilmsIndia · Floating diya <ArrowUpRight/></a>
@@ -167,6 +167,10 @@ function Film(){
       </div>
       <button onClick={compare} className="compare flex items-center"><Columns size={19}/>Compare frames</button>
       <button onClick={share} className="share flex items-center" aria-live="polite">{copied?<Check size={18}/>:<LinkSimple size={18}/>}{copied?'Link copied':'Copy frame link'}</button>
+      <div className="extras">
+        {version>=6&&<a href="standing-lift.mp4" onClick={()=>v.current.pause()}>Watch the lift · 12 s <ArrowUpRight size={13}/></a>}
+        <a href="#scores">Frame scores ↓</a>
+      </div>
      </div>
    </section>
    <section className="reel" aria-label="Jump to a scene">

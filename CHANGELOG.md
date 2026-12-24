@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V7 · Along the ghats](https://nipunbatra.github.io/ganga-aarti/?v=7)
+
+The seven views now share one Blender scene and the same standing performers. This cut replaces the 538 surrounding frames and keeps V6’s 362 lamp frames. The opening diya floats in darker water. The boats, canopy lamps and scattered light along the bank now frame the [standing group](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=7&from=6&frame=694). The distant figures still have repeated features, and the platforms and lamps look more regular than in the recordings.
+
+The gallery adds half-speed comparison playback, individual scene scores and a [12-second lift](https://nipunbatra.github.io/ganga-aarti/standing-lift.mp4). A rig check of 10,710 wrist positions found a 95th-percentile deviation of 0.95 mm from the intended overlap. This check catches separation at the wrist. Finger articulation and facial movement still need visual review.
+
+Across 900 frames against the original recordings, brightness error fell from 16.87 to 6.31 levels, contrast from 5.62 to 4.59 and frame change from 3.80 to 2.84. In the approach by boat, brightness error went from 27.79 to 6.48. The gathering still has a shadow gap of 6.52 percentage points, up from 3.61. Future passes should look at the rigid grip, repeated faces and fast water highlights around the opening diya.
+
 ## [V6 · Overhead](https://nipunbatra.github.io/ganga-aarti/?v=6&frame=494)
 
 A new 362-frame standing sequence follows [Hikewith traveller’s lamp line, overhead hold and return](https://www.youtube.com/watch?v=bobXwrCV0Y0&t=56s). Both hands grip the new curved lamp. Fourteen arm surfaces turn with the elbow bend, and the camera looks past the crowd on the return. The brass, peach cloth, smoke and floodlights are Blender elements. The four outside shots retain V5, so the wider views still show a kneeling group.
