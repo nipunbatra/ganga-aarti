@@ -7,6 +7,8 @@ export const cuts = [
  {id:6,title:'Overhead',method:'Blender Cycles',change:'Three new views follow a standing priest. Both hands share a curved brass handle. The sleeves end above a continuous moving elbow. A side view looks between spectators. The river shots still show the earlier kneeling group.',grades:[2,2,2,2]},
  {id:7,title:'Along the ghats',method:'Blender Cycles',change:'The same standing performers now appear from the boats and from the bank. The canopy, distant lights, diya and reflections change in 538 frames. The three lamp views retain V6, including the repeated faces in the crowd.',grades:[2,2,2,2]},
  {id:8,title:'The hold',method:'Blender Cycles',change:'The camera follows the raised weight for 112 frames. The priest lowers his chin and blinks. A new thumb and curled fingers wrap each rail as the wrists turn. The light catches the bottom rim and the top wick. The audience still uses V7.',grades:[2,2,2,2]},
+ {id:9,title:'Among the crowd',method:'Blender Cycles',change:'A lower view follows the lamp line. From the steps, 112 spectators shift their heads, pray, watch a drummer or lift a phone. Another 238 ride the boats. Some head shapes and poses still repeat. The overhead hold stays as in V8.',grades:[2,2,2,2]},
 ]
 export const latest=cuts.length
 export const valid=(q,fallback)=>cuts.some(c=>c.id===Number(q))?Number(q):fallback
+export const previewFrame=(version,i)=>version>=6&&[354,406,434,462,490,494,517,549].includes(i+1)?'v'+version+'-frame-'+(i+1)+'.webp':undefined

@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V9 · Among the crowd](https://nipunbatra.github.io/ganga-aarti/?v=9&frame=549)
+
+The [view from the steps](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=9&from=7&detail=crowd&frame=549) now includes 112 spectators with 15 head variants, head turns, jewelry, prayers, a hand drum and a one-handed phone grip. Another 238 modeled passengers ride the moving boats. They use 29 shared variations. Some hairstyles and seating positions still repeat, particularly at the far right.
+
+The [lamp line](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=9&from=7&detail=performer&frame=354) and return use 250 new Cycles frames. V8 supplies the overhead hold. Across 121 paired frames of the seated spectators, the mean brightness gap fell from 52.59 to 19.56 gray levels, and the contrast gap from 10.21 to 1.91. Motion still differs, with the frame-change gap falling only from 3.81 to 3.68. The fitted corner of the spectator’s phone averaged 0.47 pixels of error on a 1280 × 720 frame. That measures one fitted path.
+
+The viewer now displays lightweight stills from the films while eight frequently visited frames load. This helps with comparisons over a slow connection.
+
 ## [V8 · The hold](https://nipunbatra.github.io/ganga-aarti/?v=8&frame=494)
 
 The 112 frames of the overhead hold are new Cycles renders at 1920 × 1080. Seven separate face meshes have fitted eyelids, revised brows, a painted forehead mark and 24,000 added hair strands in total. Fourteen new hands roll about the lamp handles. The tighter sleeves and shoulder cloth follow the raised arms. The rest of the film keeps V7’s native images.

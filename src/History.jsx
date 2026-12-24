@@ -59,7 +59,9 @@ export default function History(){
      </tbody></table>
      <p>The forearm check for V7 follows the rig before smoothing. Over 10,710 measurements, 95% were within 0.95 mm of the intended overlap. A steady wrist can still look rigid.</p>
      <p>From V8, the close shot uses fourteen newly modeled grips. On each hand, vertices lie within 0.75 mm of the brass in 20 or 21 of 24 sectors around the rail before smoothing. The hands still move as a single grip and the wrist seam can show in close-up.</p>
-     <a href="wrists.csv" download><DownloadSimple size={16}/>Wrist measurements</a>
+     <p>V9 follows a corner of a raised phone for 121 frames. Its fitted path differs from the hand-marked reference by 0.47 pixels on average at 1280 × 720. This tests framing only.</p>
+     <a href="phone.csv" download><DownloadSimple size={16}/>Phone path</a>
+     <br/><a href="wrists.csv" download><DownloadSimple size={16}/>Wrist measurements</a>
     </details>
     <p>Veo supplied two synthetic lighting and pose references. The films contain no Veo footage. The five recordings show different angles and gestures. The Hikewith comparison follows the standing lift. The Veo portrait follows a kneeling priest.</p>
     <div className="flex flex-wrap gap-6">

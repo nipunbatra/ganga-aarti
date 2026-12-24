@@ -1,4 +1,4 @@
-import {cuts,valid} from './cuts'
+import {cuts,valid,previewFrame} from './cuts'
 import {areas,available} from './Details'
 import poses from './poses.json'
 import React,{useEffect,useRef,useState} from 'react'
@@ -16,11 +16,14 @@ function Still({version,i,marks,playing,focus}){
  const transform=focus?'translate('+(50-100*x*z)+'%, '+(50-100*y*z)+'%) scale('+z+')':'none'
  const p=poses.points['v'+version]?.[i+1]
  const el=useRef()
+ const [ready,exact]=useState(null)
+ const poster=previewFrame(version,i)
  const seek=()=>{if(el.current.readyState>=1)el.current.currentTime=(i+.35)/30}
  useEffect(()=>{if(!playing)seek()},[i,playing])
  return <figure>
    <div className="lens" style={{transform}}>
-   <video ref={el} muted playsInline preload="auto" src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
+   <video ref={el} muted playsInline preload="metadata" onSeeked={e=>exact(Math.floor(e.target.currentTime*30))} src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
+   {poster&&!playing&&ready!==i&&<img className="frameStub" src={poster} alt=""/>}
    {marks&&p&&<svg viewBox="0 0 512 288" className="points" aria-label="Marked points for the eye and lamp grip">
      <line x1={p[0]} x2={p[2]} y1={p[1]} y2={p[3]} stroke="white" strokeDasharray="4 3" strokeWidth="1.4"/>
      {[0,2].map(t=><circle key={t} cx={p[t]} cy={p[t+1]} r="4" fill={t===0?'#96edff':'#ffbd5b'} stroke="#1e1511" strokeWidth="1.4"/>)}

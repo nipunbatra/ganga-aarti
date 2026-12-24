@@ -1,4 +1,4 @@
-import {cuts,latest,valid} from './cuts'
+import {cuts,latest,valid,previewFrame} from './cuts'
 import History from './History'
 import Study from './Study'
 import React,{useRef,useState,useEffect} from 'react'
@@ -20,7 +20,7 @@ const start=at((Number(new URL(location.href).searchParams.get('frame'))||1)-1)
 const query=new URL(location.href).searchParams
 const initial=valid(query.get('v'),latest)
 const comparing=query.get('compare')==='1'
-const coverFrame=493
+const coverFrame=initial===9?548:493
 const url='https://github.com/nipunbatra/ganga-aarti'
 function Notes({close}){
  const d=useRef()
@@ -35,7 +35,7 @@ function Notes({close}){
     <p>Python builds the ghats and animates the figures in Blender. V5 renders all seven shots in Blender Cycles, including the smoke, cloth and river reflections. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh. From V3, the figures use reshaped geometry from Infinite, a 3D head scan by Lee Perry-Smith, with modeled eyes, hair and facial details.</p>
     <p>The water, bells and crowd are generated sound effects from Sound. Each web copy is 1080p with optional captions. V5 through V7 use 720p renders. From V8 the overhead hold renders at 1080p. The other six shots use 720p frames scaled for the web.</p>
     <h3>From blue hour to firelight</h3>
-    <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. In V6, the middle three shots follow a standing priest who raises the lamp above his eyes with both hands. The camera moves from the edge of the platform to a place among the spectators. V7 carries that standing gesture into the wider views. V8 replaces the overhead close shot with new faces, fingers and sleeves.</p>
+    <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. In V6, the middle three shots follow a standing priest who raises the lamp above his eyes with both hands. The camera moves from the edge of the platform to a place among the spectators. V7 carries that standing gesture into the wider views. V8 replaces the overhead close shot with new faces, fingers and sleeves. V9 brings the same features to the two adjacent views and fills in the audience beside the water.</p>
     <p>Each film frame is paired with a moment from one of four recordings. For frames 277–638 you can also select the standing lift in a fifth recording. The measurements describe light, color and movement. They cannot measure how well the animation captures the ceremony.</p>
     <a href="https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s" target="_blank" rel="noreferrer">Hikewith traveller · Standing lift <ArrowUpRight/></a>
     <a href="https://www.youtube.com/watch?v=6uj1Avbvleg" target="_blank" rel="noreferrer">WildFilmsIndia · Floating diya <ArrowUpRight/></a>
@@ -96,7 +96,7 @@ function Film(){
  }
  function compare(){
    const el=v.current
-   const f=opened?at(Math.floor(el.currentTime*rate+.00001)):coverFrame
+   const f=opened?at(Math.floor(el.currentTime*rate+.00001)):version===9?548:493
    el.pause();setStudy(f);writeAddress(version,f,true)
  }
  function closeCompare(i){
@@ -106,7 +106,7 @@ function Film(){
  function handleNotes(){v.current.pause();setNotes(true)}
  async function share(){
    const link=new URL(location.href)
-   link.search='?v='+version;link.searchParams.set('frame',opened?frame+1:coverFrame+1)
+   link.search='?v='+version;link.searchParams.set('frame',opened?frame+1:version===9?549:494)
    try{
      await navigator.clipboard.writeText(link.href)
      setCopied(true);clearTimeout(timer.current);timer.current=setTimeout(()=>setCopied(false),1900)
@@ -142,7 +142,7 @@ function Film(){
       <h1>Ganga <em>Aarti</em></h1>
      </div>
      <div className="screen relative overflow-hidden">
-       <video ref={v} playsInline controls={opened} src={src} preload={opened?'auto':'metadata'}
+       <video ref={v} playsInline controls={opened} src={src} poster={!running&&opened?previewFrame(version,frame):undefined} preload={study!==null?'none':opened?'auto':'metadata'}
        aria-label="Ganga Aarti, an animated film set in Varanasi" onLoadedMetadata={ready}
        onPlay={()=>{setEnd(false);setRunning(true)}} onPause={()=>{observe();setRunning(false);setWait(false)}}
        onSeeked={()=>{observe();setWait(false)}} onWaiting={()=>setWait(true)} onPlaying={()=>setWait(false)}
