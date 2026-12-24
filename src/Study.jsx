@@ -1,4 +1,5 @@
 import {cuts,valid} from './cuts'
+import {areas,available} from './Details'
 import poses from './poses.json'
 import React,{useEffect,useRef,useState} from 'react'
 import {CaretLeft,CaretRight,X,ArrowUpRight,DownloadSimple,LinkSimple,Check,Play,Pause} from '@phosphor-icons/react'
@@ -10,22 +11,27 @@ const measures=[
 ]
 const stamp=t=>Math.floor(t/60)+':'+(t%60).toFixed(2).padStart(5,'0')
 const bounded=n=>Math.max(0,Math.min(899,n))
-function Still({version,i,marks,playing}){
+function Still({version,i,marks,playing,focus}){
+ const [, ,x,y,z]=areas[focus]||[]
+ const transform=focus?'translate('+(50-100*x*z)+'%, '+(50-100*y*z)+'%) scale('+z+')':'none'
  const p=poses.points['v'+version]?.[i+1]
  const el=useRef()
  const seek=()=>{if(el.current.readyState>=1)el.current.currentTime=(i+.35)/30}
  useEffect(()=>{if(!playing)seek()},[i,playing])
  return <figure>
+   <div className="lens" style={{transform}}>
    <video ref={el} muted playsInline preload="auto" src={'v'+version+'.mp4'} onLoadedMetadata={seek} aria-label={'Animation version '+version}/>
    {marks&&p&&<svg viewBox="0 0 512 288" className="points" aria-label="Marked points for the eye and lamp grip">
      <line x1={p[0]} x2={p[2]} y1={p[1]} y2={p[3]} stroke="white" strokeDasharray="4 3" strokeWidth="1.4"/>
      {[0,2].map(t=><circle key={t} cx={p[t]} cy={p[t+1]} r="4" fill={t===0?'#96edff':'#ffbd5b'} stroke="#1e1511" strokeWidth="1.4"/>)}
    </svg>}
+   </div>
    <figcaption>V{version} · {cuts[version-1].title}</figcaption>
  </figure>
 }
 export default function Study({start,close,version}){
- const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version===7&&start>=276&&start<638?5:version>1?version-1:2))
+ const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>=8?(start>=276&&start<638?7:6):version===7&&start>=276&&start<638?5:version>1?version-1:2))
+ const [detail,lens]=useState(()=>new URL(location.href).searchParams.get('detail'))
  const [marks,show]=useState(()=>new URL(location.href).searchParams.has('marks'))
  const [right,setRight]=useState(version)
  const [match,choose]=useState(()=>new URL(location.href).searchParams.get('ref')==='old'?'real':'hikewith')
@@ -33,6 +39,8 @@ export default function Study({start,close,version}){
  const ref=useRef(),timer=useRef(),pair=useRef()
  const [playing,run]=useState(false),[issue,problem]=useState(false)
  const [frame,move]=useState(start),[data,setData]=useState(null),[copied,copy]=useState(false)
+ const zoomable=left>=6&&right>=6
+ const focus=zoomable&&available(detail,frame)?detail:null
  const seek=n=>{run(false);move(bounded(n));copy(false)}
  function toggle(){
     problem(false);copy(false)
@@ -82,7 +90,7 @@ export default function Study({start,close,version}){
  async function share(){
     run(false)
     const url=new URL(location.href)
-    url.search='?compare=1&v='+right+'&from='+left+(marks?'&marks=1':'')+(match==='real'?'&ref=old':'')+'&frame='+(frame+1)
+    url.search='?compare=1&v='+right+'&from='+left+(focus?'&detail='+focus:'')+(marks?'&marks=1':'')+(match==='real'?'&ref=old':'')+'&frame='+(frame+1)
     try{
       await navigator.clipboard.writeText(url.href)
       copy(true);clearTimeout(timer.current);timer.current=setTimeout(()=>copy(false),1900)
@@ -102,7 +110,14 @@ export default function Study({start,close,version}){
         <select aria-label="Left version" value={left} onChange={e=>{const n=+e.target.value;if(n===right)setRight(left);run(false);setLeft(n);copy(false)}}>{opts}</select>
         <select aria-label="Right version" value={right} onChange={e=>{const n=+e.target.value;if(n===left)setLeft(right);run(false);setRight(n);copy(false)}}>{opts}</select>
      </div>
-     <div className="pair" ref={pair}><Still key={'left'+left} version={left} i={frame} marks={marks} playing={playing}/><Still key={'right'+right} version={right} i={frame} marks={marks} playing={playing}/></div>
+     {zoomable&&<div className="lenses" aria-label="Magnify an area">
+       <button aria-pressed={!focus} onClick={()=>{lens(null);copy(false)}}>Full frame</button>
+       {Object.entries(areas).map(([k,[label,anchor]])=><button key={k} aria-pressed={focus===k} onClick={()=>{
+         if(!available(k,frame))seek(anchor-1)
+         lens(k);copy(false);show(false)
+       }}>{label}</button>)}
+     </div>}
+     <div className="pair" ref={pair}><Still key={'left'+left} version={left} i={frame} marks={marks} focus={focus} playing={playing}/><Still key={'right'+right} version={right} i={frame} marks={marks} focus={focus} playing={playing}/></div>
      <div className="shuttle">
        <button className="playBoth" onClick={toggle} aria-label={playing?'Pause both films':'Play both at half speed'}>{playing?<Pause size={15} weight="fill"/>:<Play size={15} weight="fill"/>}<small>½×</small></button>
        <button aria-label="Previous frame" disabled={!frame} onClick={()=>seek(frame-1)}><CaretLeft size={20}/></button>
@@ -114,7 +129,7 @@ export default function Study({start,close,version}){
      </div>
      {issue&&<p>Playback paused. You can still compare one frame at a time.</p>}
      {frame>=405&&frame<517&&<div className="marks inspect">
-       <button aria-pressed={marks} onClick={()=>{show(!marks);copy(false);if(!marks&&!poses.points.hikewith[frame+1])seek(Object.keys(poses.points.hikewith).map(Number).sort((x,y)=>Math.abs(x-frame-1)-Math.abs(y-frame-1))[0]-1)}}>{marks?'Hide marks':'Show marks'}</button>
+       <button aria-pressed={marks} onClick={()=>{lens(null);show(!marks);copy(false);if(!marks&&!poses.points.hikewith[frame+1])seek(Object.keys(poses.points.hikewith).map(Number).sort((x,y)=>Math.abs(x-frame-1)-Math.abs(y-frame-1))[0]-1)}}>{marks?'Hide marks':'Show marks'}</button>
        {marks&&<><span><b>Eye</b> · <em>Grip</em></span>{Object.keys(poses.points.hikewith).map(i=><button aria-current={+i===frame+1} onClick={()=>{seek(+i-1)}} key={i}>{i}</button>)}</>}
      </div>}
      {row?<div className="results">
@@ -125,7 +140,7 @@ export default function Study({start,close,version}){
         </select>}
         <a href={link} target="_blank" rel="noreferrer">{standing?'Hikewith traveller · Varanasi':titles[row.source]} <ArrowUpRight size={16}/></a>
         <div className="sourceTime">{stamp(standing?+row.hikewith_seconds:+row.source_seconds)} · Frame {standing?row.hikewith_frame:row.source_native_frame}</div>
-        <p>Both cuts use the same clock. The Real column follows the linked recording by shot and elapsed time. The camera angles and poses vary. {row.veo_clip&&('Veo frame '+row.veo_frame+' is a synthetic '+(row.veo_clip==='row'?'group':'portrait')+' reference.')}</p>
+        <p>{focus?'This is a magnified view. Measurements below cover the whole frame. ':''}Both cuts use the same clock. The Real column follows the linked recording by shot and elapsed time. The camera angles and poses vary. {row.veo_clip&&('Veo frame '+row.veo_frame+' is a synthetic '+(row.veo_clip==='row'?'group':'portrait')+' reference.')}</p>
         <a href="frames.csv" download><DownloadSimple size={16}/> All 900 frames · CSV</a>
        </section>
        <table>

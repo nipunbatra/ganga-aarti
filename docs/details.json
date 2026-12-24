@@ -1,0 +1,186 @@
+{
+  "performer": {
+    "frames": [
+      277,
+      405
+    ],
+    "box": [
+      255,
+      236,
+      575,
+      486
+    ],
+    "mean": {
+      "hikewith": {
+        "brightness": 111.227,
+        "contrast": 35.669,
+        "edge": 3.925,
+        "change": 5.146
+      },
+      "v7": {
+        "brightness": 79.547,
+        "contrast": 27.033,
+        "edge": 4.545,
+        "change": 3.184
+      },
+      "v8": {
+        "brightness": 79.547,
+        "contrast": 27.035,
+        "edge": 4.551,
+        "change": 3.19
+      }
+    },
+    "gap": {
+      "v7": {
+        "brightness": 41.013,
+        "contrast": 10.741,
+        "edge": 1.429,
+        "change": 4.093
+      },
+      "v8": {
+        "brightness": 41.014,
+        "contrast": 10.741,
+        "edge": 1.428,
+        "change": 4.092
+      }
+    }
+  },
+  "face": {
+    "frames": [
+      406,
+      517
+    ],
+    "box": [
+      570,
+      401,
+      694,
+      513
+    ],
+    "mean": {
+      "hikewith": {
+        "brightness": 87.938,
+        "contrast": 40.324,
+        "edge": 11.258,
+        "change": 1.483
+      },
+      "v7": {
+        "brightness": 73.449,
+        "contrast": 37.854,
+        "edge": 7.94,
+        "change": 4.817
+      },
+      "v8": {
+        "brightness": 66.896,
+        "contrast": 37.271,
+        "edge": 7.486,
+        "change": 2.895
+      }
+    },
+    "gap": {
+      "v7": {
+        "brightness": 14.489,
+        "contrast": 2.598,
+        "edge": 3.317,
+        "change": 3.444
+      },
+      "v8": {
+        "brightness": 21.042,
+        "contrast": 3.066,
+        "edge": 3.771,
+        "change": 1.519
+      }
+    }
+  },
+  "hands": {
+    "frames": [
+      406,
+      517
+    ],
+    "box": [
+      566,
+      304,
+      726,
+      400
+    ],
+    "mean": {
+      "hikewith": {
+        "brightness": 75.805,
+        "contrast": 20.667,
+        "edge": 6.008,
+        "change": 1.059
+      },
+      "v7": {
+        "brightness": 86.304,
+        "contrast": 31.486,
+        "edge": 9.978,
+        "change": 5.773
+      },
+      "v8": {
+        "brightness": 74.406,
+        "contrast": 30.932,
+        "edge": 8.278,
+        "change": 2.695
+      }
+    },
+    "gap": {
+      "v7": {
+        "brightness": 10.499,
+        "contrast": 10.819,
+        "edge": 3.97,
+        "change": 4.715
+      },
+      "v8": {
+        "brightness": 1.464,
+        "contrast": 10.265,
+        "edge": 2.27,
+        "change": 1.637
+      }
+    }
+  },
+  "crowd": {
+    "frames": [
+      518,
+      638
+    ],
+    "box": [
+      48,
+      447,
+      342,
+      600
+    ],
+    "mean": {
+      "hikewith": {
+        "brightness": 122.615,
+        "contrast": 46.645,
+        "edge": 18.253,
+        "change": 5.438
+      },
+      "v7": {
+        "brightness": 70.028,
+        "contrast": 36.43,
+        "edge": 12.046,
+        "change": 7.275
+      },
+      "v8": {
+        "brightness": 70.026,
+        "contrast": 36.437,
+        "edge": 12.057,
+        "change": 7.299
+      }
+    },
+    "gap": {
+      "v7": {
+        "brightness": 52.587,
+        "contrast": 10.215,
+        "edge": 6.207,
+        "change": 3.792
+      },
+      "v8": {
+        "brightness": 52.589,
+        "contrast": 10.209,
+        "edge": 6.196,
+        "change": 3.811
+      }
+    }
+  }
+}

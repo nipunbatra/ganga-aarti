@@ -185,3 +185,22 @@ select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:
 @media(max-width:860px){.extras{grid-column:1/-1;justify-content:space-between;margin-top:-4px}.extras a{min-height:34px}}
 @media(max-width:400px){.shuttle button{width:32px}.shuttle{gap:1px}.journal table td{padding-left:2px}.journal table,.journal th{font-size:10px}}
 @media(max-width:356px){.journal table{font-size:9.5px}.journal table th{font-size:9.5px}.journal th:first-child{width:20%}.journal table td{padding-left:1px}}
+/* Inspect the same region on both synchronized video surfaces. */
+.lenses{display:flex;gap:4px 13px;align-items:center;flex-wrap:wrap;margin:7px 0 5px}
+.lenses button{cursor:pointer;min-height:33px;color:#d4caca;font-size:13px;border-bottom:2px solid transparent}
+.lenses button[aria-pressed=true]{color:var(--gold);border-color:currentColor}
+.lenses button:hover{color:white}
+.people{margin:25px 0 16px}
+.people h3{font:500 27px/1.25 var(--serif)}
+.people table{margin-bottom:8px}
+.study .pair .lens{position:absolute;inset:0;transform-origin:0 0}
+.study .pair .lens video{width:100%;height:100%;object-fit:contain}
+.pair .lens .points{pointer-events:none}
+.journal table:not(.people table){display:block;overflow-x:auto;max-width:100%;direction:rtl}
+.journal table:not(.people table) :is(thead,tbody){display:table;width:100%;table-layout:fixed;min-width:var(--measure-width,540px);direction:ltr}
+.journal table:not(.people table) th:first-child{position:sticky;left:0;z-index:1;background:var(--ink);width:111px}
+.journal table:not(.people table) td{padding-left:0}
+@media(max-width:710px){.lenses{gap:4px 12px}.lenses button{font-size:12px}.study .lenses{margin-bottom:0}.study .pair{margin-top:4px}}
+@media(max-width:365px){.study .lenses{gap:2px 8px}.study .lenses button{font-size:11.5px}.cuts span{font-size:12px}}
+.journal table,.journal table th{font-size:12px}
+.journal table:not(.people table) th:first-child{box-shadow:5px 0 7px -4px var(--ink)}

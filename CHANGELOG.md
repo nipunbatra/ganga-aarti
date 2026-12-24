@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V8 · The hold](https://nipunbatra.github.io/ganga-aarti/?v=8&frame=494)
+
+The 112 frames of the overhead hold are new Cycles renders at 1920 × 1080. Seven separate face meshes have fitted eyelids, revised brows, a painted forehead mark and 24,000 added hair strands in total. Fourteen new hands roll about the lamp handles. The tighter sleeves and shoulder cloth follow the raised arms. The rest of the film keeps V7’s native images.
+
+Compare the [face at frame 494](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=8&from=7&detail=face&frame=494) and the [grip at frame 462](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=8&from=7&detail=hands&frame=462). The distance between the marked positions and the recording fell from 3.9% to 0.8% of frame height. In the hand window, average brightness error fell from 10.50 to 1.46 gray levels. The gap in frame change fell from 4.71 to 1.64.
+
+Face motion is closer, but the face window is darker than the recording. Its brightness error rose from 14.49 to 21.04 levels. The wrist seam can still show at high magnification, and the hands rotate as a unit around each rail. The new [detail study](DETAILS.md) measures local picture differences in the film and the matching recording. It leaves anatomy and expression to visual review.
+
 ## [V7 · Along the ghats](https://nipunbatra.github.io/ganga-aarti/?v=7)
 
 The seven views now share one Blender scene and the same standing performers. This cut replaces the 538 surrounding frames and keeps V6’s 362 lamp frames. The opening diya floats in darker water. The boats, canopy lamps and scattered light along the bank now frame the [standing group](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=7&from=6&frame=694). The distant figures still have repeated features, and the platforms and lamps look more regular than in the recordings.

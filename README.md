@@ -72,3 +72,9 @@ blender -b /path/to/Varanasi-VII.blend --python-exit-code 1 -P tools/contact.py 
 Use half-speed playback in the comparison to inspect the two silent views together. Pausing snaps both players to the same frame. The [standalone lift](https://nipunbatra.github.io/ganga-aarti/standing-lift.mp4) runs for 362 frames with the original sound effects.
 
 The **By scene** options in Frame scores use the standing recording for the middle three shots, with the original diya, river and ghat recordings for the four outer shots. Each option links to a representative frame.
+
+## Looking closer at people
+
+[Compare the V8 face with V7](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=8&from=7&detail=face&frame=494) or [inspect the grip](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=8&from=7&detail=hands&frame=462). The comparison can magnify the same part of both videos, switch between details and share that view. The area buttons appear for pairs of standing versions from V6 onward. They preserve the current frame within a shot and jump to an example when switching shots.
+
+V8 renders the 112-frame overhead shot at native 1080p and retains the 720p renders of the other six shots. The generated sound effects carry over. In the [local measurements](DETAILS.md), four fixed areas cover 474 observations in the 362 frames paired with Hikewith traveller. [The CSV](docs/details.csv) contains only numbers and region names. No part of the reference recording appears in the film or the repository.
