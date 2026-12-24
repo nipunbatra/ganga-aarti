@@ -31,11 +31,12 @@ function Notes({close}){
     <p>At Dashashwamedh Ghat in Varanasi, priests offer light to the Ganga each evening. The ceremony brings together incense, flowers, bells and the sweeping movement of tiered brass lamps.</p>
     <p>This short imagines a view from the water. It condenses the ceremony into seven shots. The architecture and choreography are artistic interpretations.</p>
     <h3>Making the film</h3>
-    <p>Python builds the ghats and animates the figures in Blender. A Metal renderer follows each flame with a trail of smoke. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh. From V3, the figures use reshaped geometry from Infinite, a 3D head scan by Lee Perry-Smith, with modeled eyes, hair and facial details.</p>
-    <p>The water, bells and crowd are generated sound effects from Sound. The 4K master is presented here at 1080p with optional sound captions.</p>
+    <p>Python builds the ghats and animates the figures in Blender. V5 renders all seven shots in Blender Cycles, including the smoke, cloth and river reflections. The first diya tilts with the same waves that break up its reflection. The second cut uses the MediaPipe canonical face mesh. From V3, the figures use reshaped geometry from Infinite, a 3D head scan by Lee Perry-Smith, with modeled eyes, hair and facial details.</p>
+    <p>The water, bells and crowd are generated sound effects from Sound. Each web copy is 1080p with optional captions. V5 comes from a native 720p render.</p>
     <h3>From blue hour to firelight</h3>
     <p>In the first cut the priests stand against a violet sky. In the second they kneel, lower the brass lamps toward the flowers and lift them again. Watch the small delay between one priest’s wrist and the next.</p>
-    <p>The comparison pairs each of the 900 frames with a moment from one of four recordings. The measurements describe light, color and movement. They cannot measure how well the animation captures the ceremony.</p>
+    <p>Each film frame is paired with a moment from one of four recordings. For frames 277–638 you can also select the standing lift in a fifth recording. The measurements describe light, color and movement. They cannot measure how well the animation captures the ceremony.</p>
+    <a href="https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s" target="_blank" rel="noreferrer">Hikewith traveller · Standing lift <ArrowUpRight/></a>
     <a href="https://www.youtube.com/watch?v=6uj1Avbvleg" target="_blank" rel="noreferrer">WildFilmsIndia · Floating diya <ArrowUpRight/></a>
     <a href="https://www.youtube.com/watch?v=hIuCUh07hsY" target="_blank" rel="noreferrer">WildFilmsIndia · Lamp sequence <ArrowUpRight/></a>
     <a href="https://commons.wikimedia.org/wiki/File:Ganga_aarti_at_Varanasi.webm" target="_blank" rel="noreferrer">Kasyap · From the river <ArrowUpRight/></a>

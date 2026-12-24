@@ -21,6 +21,7 @@ function Still({version,i}){
 export default function Study({start,close,version}){
  const [left,setLeft]=useState(()=>valid(new URL(location.href).searchParams.get('from'),version>1?version-1:2))
  const [right,setRight]=useState(version)
+ const [match,choose]=useState(()=>new URL(location.href).searchParams.get('ref')==='old'?'real':'hikewith')
  const opts=cuts.map(c=><option key={c.id} value={c.id}>V{c.id} · {c.title}</option>)
  const ref=useRef(),timer=useRef()
  const [frame,move]=useState(start),[data,setData]=useState(null),[copied,copy]=useState(false)
@@ -29,7 +30,7 @@ export default function Study({start,close,version}){
    const d=ref.current
    d.showModal()
    const ctrl=new AbortController()
-   fetch('frames.csv',{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>{
+   fetch('frames.csv?v='+cuts.length,{signal:ctrl.signal}).then(r=>{if(!r.ok)throw Error();return r.text()}).then(t=>{
      // The generated table contains only comma-free numeric values, shot names and URLs.
      const [h,...rows]=t.trim().split(/\r?\n/).map(row=>row.split(','))
      if(rows.length!==900)throw Error()
@@ -38,10 +39,11 @@ export default function Study({start,close,version}){
    return ()=>{ctrl.abort();clearTimeout(timer.current);d.close()}
  },[])
  const row=data?.[frame]
- const link=row&&(row.source_link+(row.source_link.includes('youtube.com')?'&t='+Math.floor(row.source_seconds)+'s':'#t='+row.source_seconds))
+ const standing=!!row?.hikewith_frame&&match==='hikewith'
+ const link=standing?'https://www.youtube.com/watch?v=bobXwrCV0Y0&t='+Math.floor(row.hikewith_seconds)+'s':row&&(row.source_link+(row.source_link.includes('youtube.com')?'&t='+Math.floor(row.source_seconds)+'s':'#t='+row.source_seconds))
  async function share(){
     const url=new URL(location.href)
-    url.search='?compare=1&v='+right+'&from='+left+'&frame='+(frame+1)
+    url.search='?compare=1&v='+right+'&from='+left+(match==='real'?'&ref=old':'')+'&frame='+(frame+1)
     try{
       await navigator.clipboard.writeText(url.href)
       copy(true);clearTimeout(timer.current);timer.current=setTimeout(()=>copy(false),1900)
@@ -72,14 +74,17 @@ export default function Study({start,close,version}){
      {row?<div className="results">
        <section>
         <div className="tiny">Reference recording</div>
-        <a href={link} target="_blank" rel="noreferrer">{titles[row.source]} <ArrowUpRight size={16}/></a>
-        <div className="sourceTime">{stamp(+row.source_seconds)} · Frame {row.source_native_frame}</div>
-        <p>Both cuts use the same clock. The recording shows a similar view, matched by shot and elapsed time. {row.veo_clip&&('Veo frame '+row.veo_frame+' is a synthetic '+(row.veo_clip==='row'?'group':'portrait')+' reference.')}</p>
+        {row.hikewith_frame&&<select aria-label="Reference recording" value={match} onChange={e=>{choose(e.target.value);copy(false)}}>
+         <option value="hikewith">Standing lift · Hikewith</option><option value="real">Lamp sequence · WildFilmsIndia</option>
+        </select>}
+        <a href={link} target="_blank" rel="noreferrer">{standing?'Hikewith traveller · Varanasi':titles[row.source]} <ArrowUpRight size={16}/></a>
+        <div className="sourceTime">{stamp(standing?+row.hikewith_seconds:+row.source_seconds)} · Frame {standing?row.hikewith_frame:row.source_native_frame}</div>
+        <p>Both cuts use the same clock. The Real column follows the linked recording by shot and elapsed time. The camera angles and poses vary. {row.veo_clip&&('Veo frame '+row.veo_frame+' is a synthetic '+(row.veo_clip==='row'?'group':'portrait')+' reference.')}</p>
         <a href="frames.csv" download><DownloadSimple size={16}/> All 900 frames · CSV</a>
        </section>
        <table>
          <thead><tr><th>Measure</th><th>V{left}</th><th>V{right}</th><th>Real</th>{row.veo_clip&&<th>Veo</th>}</tr></thead>
-         <tbody>{measures.map(([k,name,u])=><tr key={k}><th>{name}</th>{['v'+left,'v'+right,'real',...(row.veo_clip?['veo']:[])].map(v=><td key={v}>{Number(row[v+'_'+k]).toFixed(1)}{u}</td>)}</tr>)}</tbody>
+         <tbody>{measures.map(([k,name,u])=><tr key={k}><th>{name}</th>{['v'+left,'v'+right,standing?'hikewith':'real',...(row.veo_clip?['veo']:[])].map(v=><td key={v}>{Number(row[v+'_'+k]).toFixed(1)}{u}</td>)}</tr>)}</tbody>
        </table>
      </div>:<p>{data===false?'The measurement table could not load. You can still step through both films.':'Loading measurements…'}</p>}
    </article>

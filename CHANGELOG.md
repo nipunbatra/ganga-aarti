@@ -1,5 +1,11 @@
 # Ganga Aarti change log
 
+## [V5 · River mist](https://nipunbatra.github.io/ganga-aarti/?v=5&frame=494)
+
+All 900 frames now render inside Blender Cycles, including the water, flicker, lit volumes and focus changes. The 720p native render is scaled to 1080p for viewing. The gallery adds a fifth real reference for 362 frames, including an [overhead hold](https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s).
+
+On the original 112-frame profile, the brightness gap to the recording fell from 19.02 to 3.81. Across the 362 Veo comparisons, the contrast gap fell from 5.96 to 3.09 and the edge gap fell from 5.26 to 1.65. The full-film brightness gap to the original recordings grew from 7.62 to 19.66. The foreground profile still shows a stiff wrist and the distant people need individual faces. A standing lift with two hands is the next test against the fifth recording.
+
 ## [V4 · Wick light](https://nipunbatra.github.io/ganga-aarti/?v=4&frame=494)
 
 The 112-frame portrait is a 1280 × 720 Blender Cycles render, scaled into the 1080p timeline. The surrounding six shots are from V3. Firelight now uses animated point lights and wick shape keys. The faces use skin albedo, displacement and gloss maps from the credited scan. The forearms, hair and collars remain visibly stylized.

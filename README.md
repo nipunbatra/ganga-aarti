@@ -14,7 +14,7 @@ npm run build
 npm run preview
 ```
 
-Open http://127.0.0.1:4204/ in a browser. The production build is committed in docs and served through GitHub Pages from main. The gallery includes 1080p viewing copies. The separate Blender production files and 4K masters are outside this web repository.
+Open http://127.0.0.1:4204/ in a browser. The production build is committed in docs and served through GitHub Pages from main. The gallery includes 1080p viewing copies. The separate Blender production files and native renders are outside this web repository.
 
 ## Frame study
 
@@ -25,12 +25,22 @@ Open http://127.0.0.1:4204/ in a browser. The production build is committed in d
 - [WildFilmsIndia · priests](https://www.youtube.com/watch?v=hIuCUh07hsY) starts at 18.80 s for frame 277, 23.10 s for frame 406 and 26.8333 s for frame 518.
 - [Davide Mauro · ghat](https://commons.wikimedia.org/wiki/File:Ganga_aarti.webm) starts at 17.40 s for frame 639.
 
+[Hikewith traveller · the standing lift](https://www.youtube.com/watch?v=bobXwrCV0Y0&t=61s) provides a second comparison for the lamp shots. Select the reference under the two videos. The Real column changes with the recording. The CSV preserves both sets of measurements. The columns beginning with `hikewith_` use the following one-based source frames at 30 fps. The three segments are matched to the nearest phase of the movement. The switch at film frame 518 skips ahead to the return stroke in the recording.
+
+| Film frames | Recording frames | Start | View |
+| --- | --- | --- | --- |
+| 277–405 | 1707–1835 | 56.87 s | Along the lamp line |
+| 406–517 | 1836–1947 | 61.17 s | Low angle beneath the raised hands |
+| 518–638 | 2089–2209 | 69.60 s | Side view, return and lift |
+
+Further visual references include [Vishal Pandey Official](https://www.youtube.com/watch?v=FMvftdod-EE) for the profile and differing postures and [KCube Sphere](https://www.youtube.com/watch?v=hK-vs4v0l0g) for the way smoke catches the lights. They are outside the score tables. The films and gallery include no reference video or audio.
+
 Each frame is area-resized to 256 × 144 in OpenCV. For all videos we omit the outer three rows above and below, and the same overlay rectangle x = 65…189, y = 110…127. Brightness is mean 8-bit grayscale. Shadows and highlights are percentages at or below 36 and at or above 215 respectively. Range is the 95th minus 5th percentile, warmth is mean red minus blue, and contrast is the population standard deviation. Edge strength is the mean sum of absolute Sobel derivatives divided by eight. Motion is mean absolute grayscale change since the preceding frame, reset at each cut.
 
-The recordings inform the visual study only. V4 replaces frames 406–517 with a native 720p Cycles portrait. V1 through V3 use original Blender scenes built with Python and finished with a Metal renderer. V2 adapts the [MediaPipe canonical face mesh](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj), distributed under the Apache License 2.0. From V3, the characters adapt [Infinite, a 3D head scan by Lee Perry-Smith](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith) from Three.js, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The artist’s geometry was reshaped, with hair, expression, clothing and shading added for these fictional figures. Sound generated the water, bells and crowd effects. Font licenses are in docs/fonts.
+The recordings inform the visual study only. V5 uses Blender Cycles for the full 900 frames at 1280 × 720. FFmpeg creates the 1080p viewing copy and muxes the existing ambience. V4 replaces frames 406–517 with a native 720p Cycles portrait. V1 through V3 use original Blender scenes built with Python and finished with a Metal renderer. V2 adapts the [MediaPipe canonical face mesh](https://github.com/google-ai-edge/mediapipe/blob/master/mediapipe/modules/face_geometry/data/canonical_face_model.obj), distributed under the Apache License 2.0. From V3, the characters adapt [Infinite, a 3D head scan by Lee Perry-Smith](https://github.com/mrdoob/three.js/tree/dev/examples/models/gltf/LeePerrySmith) from Three.js, under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). The artist’s geometry was reshaped, with hair, expression, clothing and shading added for these fictional figures. Sound generated the water, bells and crowd effects. Font licenses are in docs/fonts.
 
 ## Frame scores
 
-Run `python3 tools/score.py` to regenerate the four tables in `docs/scores.json`. Each value is a mean absolute error over the indicated frames. Lower values indicate closer statistics on that one axis. The two portrait tables deliberately fix the interval at frames 406–517. We show all eight measures because a good brightness match can coexist with poor anatomy. The separately labeled visual review is a judgment of the renders, independent of the statistics.
+Run `python3 tools/score.py` to regenerate the six tables in `docs/scores.json`. Each value is a mean absolute error over the indicated frames. Lower values indicate closer statistics on that one axis. The three portrait tables deliberately fix the interval at frames 406–517. We show all eight measures because a good brightness match can coexist with poor anatomy. The separately labeled visual review is a judgment of the renders, independent of the statistics.
 
 Two silent generated Veo 3.1 Fast reference clips provide a second target. They are excluded from the films and this repository. The synthetic comparisons use 362 frames. We pair frames 277–405 with the group clip starting at 3.39 seconds, frames 406–517 with the profile starting at 2.74 seconds, and frames 518–638 with the group clip starting at 0.14 seconds. Each index is the nearest frame at 24 fps. Motion resets at shot boundaries. These are approximate matches to shot type and gesture, with no pixel alignment or attempt to measure identity.
