@@ -1,5 +1,13 @@
 # Ganga Aarti change log
 
+## [V12 · A river of faces](https://nipunbatra.github.io/ganga-aarti/?v=12&frame=549)
+
+Seven priests lower their lamps before lifting them in staggered arcs. Each of the 250 new frames has its own elbow and wrist poses. The tiered burners give way to four shallow trays, a burning rim and a crown on [the return](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=12&from=10&frame=605). On the steps, six extra onlookers lean into the view. Eighteen face variants, twelve revised hairstyles, a second phone and a reconstructed hand change [the front row](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=12&from=10&detail=crowd&frame=549). The portrait comes from V11.
+
+The new [lamp chart](https://nipunbatra.github.io/ganga-aarti/#lamp-path) compares the leading flame cluster with the recording. Across 120 visible frames, the average position error at 1280 × 720 fell from 137.95 pixels in V10 to 18.83 in V12. The other nine frames show a passing spectator. This is a fit to the same camera view used to design the motion.
+
+Over 121 frames of the crowd, brightness error fell from 19.56 to 16.48 levels and contrast error from 1.91 to 1.66. The change between frames is still different, with a gap of 3.66. The wide shot’s overall brightness error fell from 24.44 to 7.64 levels. Across the three matched shots, the red-minus-blue gap rose from 4.71 to 8.19. The far bank still has repeated poses and the wicks look regularly spaced at a distance.
+
 ## [V11 · Held breath](https://nipunbatra.github.io/ganga-aarti/?v=11&frame=494)
 
 The [portrait](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=11&from=10&detail=face&frame=494) has closer hair, lowered lids and a mouth that moves with the jaw. The [gripping fingers](https://nipunbatra.github.io/ganga-aarti/?compare=1&v=11&from=10&detail=hands&frame=462) shift separately under load. A dark watch follows the wrist, and the sash moves with the chest. Two hollow turned feet and a single curved strap replace the blunt counterweights and triple arch. Cycles rendered the 112 overhead frames again. The other shots come from V10.

@@ -216,3 +216,12 @@ select{font:600 13px Manrope,sans-serif;max-width:100%;background:#201e28;color:
 .journal .people th:first-child{width:111px;position:sticky;left:0;z-index:1;background:var(--ink);box-shadow:5px 0 7px -4px var(--ink)}
 .journal .people td{padding-left:0}
 @media(max-width:481px){.study .lenses{gap:0 10px}.study .lenses button{font-size:11.5px}.lenses button{min-height:32px}.study .pair figcaption{font-size:10px}}
+#lamp-path{scroll-margin-top:18px}
+.trace .key,.trace .tick{display:flex;align-items:center;font:500 12px var(--mono)}
+.trace .key{gap:20px}
+.trace .key span:before{content:'';display:inline-block;width:13px;margin-right:6px;vertical-align:middle;border-top:2px solid currentColor}
+.trace .key span:nth-child(2):before{border-top-style:dashed}
+.trace .tick{justify-content:space-between;color:#bdbac4}
+.trace output{color:var(--gold)}
+.trace>svg{display:block;width:100%;cursor:crosshair;touch-action:pan-y}
+.trace input{width:100%;height:24px;accent-color:var(--gold);cursor:pointer}

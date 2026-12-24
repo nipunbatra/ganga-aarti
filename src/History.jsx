@@ -1,3 +1,4 @@
+import LampPath from './LampPath'
 import React,{useEffect,useState} from 'react'
 import {ArrowUpRight,DownloadSimple} from '@phosphor-icons/react'
 import {cuts,latest} from './cuts'
@@ -38,6 +39,7 @@ export default function History(){
      </tr>)}
     </tbody></table>:<p>{scores===false?'The CSV contains the measurements.':'Loading scores…'}</p>}
     <People/>
+    <LampPath/>
     <section className="poseBlock" id="pose">
      <h3>How high is the lamp?</h3>
      <select value={ref} aria-label="Pose reference" onChange={e=>select(e.target.value)}>
@@ -61,7 +63,7 @@ export default function History(){
      <p>From V8, the close shot uses fourteen newly modeled grips. On each hand, vertices lie within 0.75 mm of the brass in 20 or 21 of 24 sectors around the rail before smoothing. In V8 through V10 the hands move as a single grip and the wrist seam can show in close-up.</p>
      <p>V9 follows a corner of a raised phone for 121 frames. Its fitted path differs from the hand-marked reference by 0.47 pixels on average at 1280 × 720. This tests framing only.</p>
      <a href="phone.csv" download><DownloadSimple size={16}/>Phone path</a>
-     <br/><a href="wrists.csv" download><DownloadSimple size={16}/>V7 wrists</a> <a href="wrists-v10.csv" download><DownloadSimple size={16}/>V10 wrists</a>
+     <br/><a href="wrists.csv" download><DownloadSimple size={16}/>V7 wrists</a> <a href="wrists-v10.csv" download><DownloadSimple size={16}/>V10 wrists</a> <a href="wrists-v12.csv" download><DownloadSimple size={16}/>V12 wrists</a>
     </details>
     <p>Veo supplied two synthetic lighting and pose references. The films contain no Veo footage. The five recordings show different angles and gestures. The Hikewith comparison follows the standing lift. The Veo portrait follows a kneeling priest.</p>
     <div className="flex flex-wrap gap-6">

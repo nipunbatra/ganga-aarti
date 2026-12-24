@@ -10,6 +10,7 @@ export const cuts = [
  {id:9,title:'Among the crowd',method:'Blender Cycles',change:'A lower view follows the lamp line. From the steps, 112 spectators shift their heads, pray, watch a drummer or lift a phone. Another 238 ride the boats. Some head shapes and poses still repeat. The overhead hold stays as in V8.',grades:[2,2,2,2]},
  {id:10,title:'Light on the face',method:'Blender Cycles',change:'Light from the lower plate crosses the priest’s brow. His jaw relaxes during the hold. A new calculation of both elbows turns the lamp and brings the two grips into view. The seated and river crowds carry over from V9.',grades:[2,2,2,2]},
  {id:11,title:'Held breath',method:'Blender Cycles',change:'As the fingers settle, a watch turns with the wrist. New eyelids, lips and hair change the expression. A single curved handle and two hollow brass feet catch the firelight. The diagonal sash tightens with each breath.',grades:[2,2,2,2]},
+ {id:12,title:'A river of faces',method:'Blender Cycles',change:'People shift on the steps and a hand holds up a phone. The priests start lower and lift at different times. A separate wick burns on each darkened tier. The close-up carries over from V11.',grades:[2,2,2,2]},
 ]
 export const latest=cuts.length
 export const valid=(q,fallback)=>cuts.some(c=>c.id===Number(q))?Number(q):fallback

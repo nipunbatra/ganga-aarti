@@ -30,8 +30,22 @@ A smaller gap indicates a closer match for that particular measurement. A differ
 Use Python 3 with NumPy and OpenCV. From the gallery repository root, use `tools/measure.py`. Supply a local copy of the reference video with the original frame numbering. Pass the versions to compare as positional arguments.
 
 ```sh
-python3 tools/measure.py 7 8 9 10 11 --reference /path/to/recording.mp4 --docs docs --out docs
+python3 tools/measure.py 7 8 9 10 11 12 --reference /path/to/recording.mp4 --docs docs --out docs
 python3 tools/check_details.py docs
 ```
 
 The input files are `frames.csv` and one `vN.mp4` per selected version under the supplied docs directory. The script processes video frames locally and writes only the numeric CSV and JSON.
+
+## Tracking the first lamp
+
+The [lamp chart](https://nipunbatra.github.io/ganga-aarti/#lamp-path) follows the center of the brightest cluster of wicks on the leading lamp in frames 277–405. It plots vertical position against time. The reported distance is the Euclidean distance between the estimated centers in two dimensions.
+
+At 1280 × 720, the search rectangle extends from (308, 72) up to but excluding (627, 515). In 8-bit RGB, the mask requires red ≥ 247, green ≥ 208, blue ≥ 142 and green minus blue < 87. A Gaussian blur with a standard deviation of 18 pixels locates the densest cluster within 96 pixels of the last valid center. At the start or after a gap, the search uses the whole rectangle. The center is the median x and y of qualifying pixels within 60 pixels of that peak. Fewer than 35 points produces a missing observation.
+
+A spectator crosses the view in the [recording at 58 seconds](https://www.youtube.com/watch?v=bobXwrCV0Y0&t=58s). The center is missing for frames 311–319. Both means exclude these nine frames. The full-image measurements retain all frames. The timing and camera were tuned using this same recording. The measurement describes the fit to this shot. Flickering wicks, other highlights and bloom can shift the estimated center.
+
+From the repository root, reproduce the [129 rows](docs/lamp-path.csv) with the video streams used above.
+
+```sh
+python3 tools/lamp_path.py /path/to/recording.mp4 docs/v10.mp4 docs/v12.mp4 docs/lamp-path.csv
+```
